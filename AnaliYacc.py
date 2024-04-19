@@ -56,6 +56,11 @@ def p_Comp4(p):
     """Comp : '.'"""
     parser.commands.append("writei")
     
+def p_Comp5(p):
+    """Comp : ID"""
+    parser.commands.append(f"pusha {p[1]}")
+    parser.commands.append("call")
+    
 def p_error(p):
     print("Erro sintático no input!")
     parser.success = False
