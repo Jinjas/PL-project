@@ -1,0 +1,20 @@
+pushi 6
+pushi 13
+mul
+pushi 4
+pushi 2
+mul
+pushi 7
+mul
+sub
+writei
+pushi 6
+pushi 2
+add
+pushi 2
+mul
+pushi 7
+mul
+pushi 1
+sub
+writei
