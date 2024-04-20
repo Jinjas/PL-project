@@ -27,12 +27,18 @@ to execute:
 Available inputs:
 
 ```
-1 .
-1 2 + .
-( 6 13 * ) ( 4 2 / 7 %) - .
-
+( 6 13 * ) ( 4 2 * 7 *) - .
+( 6 2 + )  2 * 7 * 1- .
 : AVERAGE ( a a -- avg) + 2/ ;
 : POTATO ( a -- pau ) + 2/ ;
+2 4 AVERAGE .
+
+: TOFU ( -- str) ." Yummy bean curd!" 1;
+TOFU
+
+
+CHAR W .
+CHAR W EMIT
 
 2 .
 . " ola!"

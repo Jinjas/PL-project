@@ -1,59 +1,13 @@
-pushi 0
-pushi 0
-pushi 0
 start
-	pushi 6
-	pushi 13
-	mul
-	pushi 4
-	pushi 2
-	mul
-	pushi 7
-	mul
-	sub
+	pushi 87
 	writei
-	pushi 6
-	pushi 2
-	add
-	pushi 2
-	mul
-	pushi 7
-	mul
-	pushi 1
-	sub
-	writei
-	pushi 2
-	pushi 4
-	pusha AVERAGE
-	call
-	pop 2
-	pushg 0
-	writei
-	pusha TOFU
-	call
-	pop 0
-	pushg 2
-stop
-AVERAGE:
-	pushfp
-	load -2
-	pushfp
-	load -1
-	add
-	pushi 2
-	div
-	storeg0
-	return
-POTATO:
-	pushfp
-	load -1
-	add
-	pushi 2
-	div
-	storeg1
-	return
-TOFU:
-	pushs  Yummy bean curd!
+	pushi 37
+	pushs "%"
 	writes
-	storeg2
-	return
+	writei
+	pushi 65
+	pushi 65
+	writei
+	pushs " "
+	writes
+stop

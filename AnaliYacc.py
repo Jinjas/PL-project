@@ -5,6 +5,9 @@ from AnaliLex import tokens
 def appendToArray(thing):
     parser.suport.append(thing)
 
+def popFromArray():
+    return parser.suport.pop()
+
 def p_Frase1(p):
     """Frase : Frase Exp"""
     for elem in parser.suport:
@@ -17,7 +20,6 @@ def p_Frase2(p):
     for elem in parser.suport:
         parser.commands[len(parser.commands)-1].append(elem)
     parser.suport=[]
-
 
 def p_Frase3(p):
     """Frase : """
@@ -74,10 +76,26 @@ def p_Comp5(p):
     appendToArray("writes")
 
 def p_Comp6(p):
+    """Comp : CHAR CHR"""
+    appendToArray(f"pushi {ord(p[2])}")
+
+def p_Comp7(p):
+    """Comp : EMIT"""
+    appendToArray(f"pushs \"{chr(int(popFromArray()[6:]))}\"")
+    appendToArray("writes")
+
+def p_Comp8(p):
+    """Comp : DUP"""
+    last=popFromArray()
+    appendToArray(f"{last}")
+    appendToArray(f"{last}")
+
+def p_Comp9(p):
     """Comp : ID"""
     appendToArray(f"pusha {p[1]}")
     appendToArray("call")
-    appendToArray(f"pop {parser.funtionNames[p[1]]}")
+    if parser.funtionNames[p[1]] != 0:
+        appendToArray(f"pop {parser.funtionNames[p[1]]}")
     appendToArray(f"pushg {list(parser.funtionNames.keys()).index(p[1])}")
 
 def p_Func(p):
