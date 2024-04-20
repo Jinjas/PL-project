@@ -20,6 +20,7 @@ João Paulo
 - Suporte à criação de funções;
 - Suporte ao printde carateres e strings (., ." string", emit, char);
 - Suporte a condicionais;
+- Suporte a ciclos;
 
 #### Future work
 
@@ -28,7 +29,44 @@ João Paulo
 
 ---
 
-### usage:
+## IMPLEMENTED
+
+### Inputs
+
+- NUM (integers)
+- ID (funtion invocations)
+
+### Integer Operations
+
+- \+
+- \-
+- \*
+- /
+- %
+
+### Logic Operations
+
+- \=
+- \>
+- <
+- <=
+- \>=
+
+### Funtions
+
+- : FUNTION_NAME (arg1 arg2 ...argn -- ret) Definition ;
+
+### Conditions
+
+- Exp IF Expression (if true) ELSE Expression (if false) THEN
+- Exp IF Expression (if true) THEN
+
+### Cicles
+
+- BEGIN Exp Condition UNTIL
+- BEGIN Exp Condition WHILE Exp REPEAT
+
+## USAGE:
 
 to execute:
 
@@ -61,5 +99,14 @@ CHAR W EMIT
 
 : EQUALS (a b -- c) = IF ." Sao iguais!" ELSE ." Sao diferentes" THEN 0 ;
 1 2 EQUALS
+
+1 BEGIN DUP . 1 + DUP 10 = WHILE 1 . REPEAT
+1 BEGIN DUP . 1 + DUP 10 = UNTIL
+
+: COUNTTOTEN (a -- b) BEGIN DUP . 1 + DUP 10 = WHILE 1 . REPEAT 0;
+1 COUNTTOTEN
+CR
+: COUNTTOTENA (a -- b) BEGIN DUP . 1 + DUP 10 = UNTIL 0;
+1 COUNTTOTENA
 
 ```
