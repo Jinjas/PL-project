@@ -145,9 +145,13 @@ def p_Comp15(p):
 def p_Comp16(p):
     """Comp : Loop"""
 
-def p_Loop(p):
+def p_Loop1(p):
     """Loop : Begin Exp EndOfLoopBegin"""
+def p_Loop2(p):
+    """Loop : Do Exp EndOfLoopDo"""
+    appendToArray("pop 2")
 
+    
 def p_Begin(p):
     """Begin : BEGIN"""
     parser.numberOfLoops+=1
@@ -172,6 +176,23 @@ def p_While(p):
 def p_Repeat(p):
     """Repeat : REPEAT"""
     appendToArray(f"jump loop{parser.activeLoops[-1][0]}\nendLoop{parser.activeLoops[-1][0]}:")
+
+
+def p_Do(p):
+    """Do : DO"""
+    parser.numberOfLoops+=1
+    parser.activeLoops.append([parser.numberOfLoops])
+    appendToArray(f"\nloop{parser.numberOfLoops}:")
+def p_EndOfLoopDo(p):
+    """EndOfLoopDo : LOOP"""
+    appendToArray("pushi 1")
+    appendToArray("add")
+    appendToArray("pushsp")
+    appendToArray("load 0")
+    appendToArray("pushsp")
+    appendToArray("load -2")
+    appendToArray("equal")
+    appendToArray(f"jz loop{parser.activeLoops[-1][0]}")
 
 
 # ID

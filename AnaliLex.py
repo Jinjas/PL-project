@@ -26,7 +26,9 @@ tokens = (
     'BEGIN',
     'UNTIL',
     'WHILE',
-    'REPEAT'
+    'REPEAT',
+    'DO',
+    'LOOP'
 )
 
 literals= ['(',')','.',';',':','"']
@@ -87,6 +89,14 @@ def t_INITIAL_REPEAT(t):
 
 def t_INITIAL_UNTIL(t):
     r'UNTIL'
+    return t
+
+def t_INITIAL_DO(t):
+    r'DO'
+    return t
+
+def t_INITIAL_LOOP(t):
+    r'LOOP'
     return t
 
 def t_INITIAL_WHILE(t):
