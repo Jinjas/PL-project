@@ -69,6 +69,11 @@ def p_Comp4(p):
     appendToArray("writei")
 
 def p_Comp5(p):
+    """Comp : '.' TEXTO """
+    appendToArray(f"pushs {p[2]}")
+    appendToArray("writes")
+
+def p_Comp6(p):
     """Comp : ID"""
     appendToArray(f"pusha {p[1]}")
     appendToArray("call")
@@ -111,11 +116,6 @@ parser.parse(data)
 
 # Verifica se o parse foi bem-sucedido e imprime o resultado formatado
 print("stack at the end:")
-#for elem in parser.stack:
-#    print(elem)
-#print("Commands at the end:")
-#for elem in parser.commands:
-#    print(elem)
 if parser.success:
     i = 1
     numeroArgumentos = 0

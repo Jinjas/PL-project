@@ -3,3 +3,7 @@
 : AVERAGE ( a a -- avg) + 2/ ;
 : POTATO ( a -- pau ) + 2/ ;
 2 4 AVERAGE .
+
+: TOFU ( -- str) ." Yummy bean curd!" ;
+TOFU
+

@@ -1,5 +1,6 @@
 pushi 0
 pushi 0
+pushi 0
 start
 	pushi 6
 	pushi 13
@@ -28,6 +29,10 @@ start
 	pop 2
 	pushg 0
 	writei
+	pusha TOFU
+	call
+	pop 0
+	pushg 2
 stop
 AVERAGE:
 	pushfp
@@ -46,4 +51,9 @@ POTATO:
 	pushi 2
 	div
 	storeg1
+	return
+TOFU:
+	pushs  Yummy bean curd!
+	writes
+	storeg2
 	return

@@ -5,10 +5,11 @@ tokens = (
     'NUM',
     'ID',
     'PALAVRA',
-    'MINUSMINUS'
+    'MINUSMINUS',
+    'TEXTO'
 )
 
-literals= ['(',')','.',';',':']
+literals= ['(',')','.',';',':','"']
 
 
 t_SINAL = r'(<=)|(>=)|<|>|\+|-|\*|\/|\%'
@@ -27,6 +28,11 @@ def t_ID(t):
 
 def t_PALAVRA(t):
     r'[a-z]+'
+    return t
+
+def t_TEXTO(t):
+    r'\"[^"]*\"'
+    t.value = t.value[1:-1]
     return t
 
 t_ignore = ' \t\n' #ignora espaços, tabs e paragrafos
