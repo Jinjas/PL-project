@@ -19,12 +19,15 @@ tokens = (
     'KEY',
     'SPACES',
     'SPACE',
-    'ATOI'
+    'ATOI',
+    'IF',
+    'THEN',
+    'ELSE'
 )
 
 literals= ['(',')','.',';',':','"']
 
-t_INITIAL_SINAL = r'(<=)|(>=)|<|>|\+|-|\*|\/|\%'
+t_INITIAL_SINAL = r'(<=)|(>=)|<|>|=|\+|-|\*|\/|\%'
 
 def t_INITIAL_CHAR(t):
     r'CHAR'
@@ -52,6 +55,18 @@ def t_INITIAL_SPACES(t):
 
 def t_INITIAL_SPACE(t):
     r'SPACE'
+    return t
+
+def t_INITIAL_IF(t):
+    r'IF'
+    return t
+
+def t_INITIAL_THEN(t):
+    r'THEN'
+    return t
+
+def t_INITIAL_ELSE(t):
+    r'ELSE'
     return t
 
 def t_INITIAL_ATOI(t):

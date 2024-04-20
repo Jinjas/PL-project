@@ -1,1 +1,5 @@
-KEY ATOI DUP . 10 SPACES CR SPACE .
+1 2 +
+
+: EQUALS (a b -- c) = IF ." Sao iguais!" ELSE ." Sao diferentes" THEN 0;
+
+1 2 EQUALS
