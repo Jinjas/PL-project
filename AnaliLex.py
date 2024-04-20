@@ -3,19 +3,30 @@ import ply.lex as lex
 tokens = (
     'SINAL',
     'NUM',
-    'ID'
+    'ID',
+    'PALAVRA',
+    'MINUSMINUS'
 )
 
 literals= ['(',')','.',';',':']
 
+
 t_SINAL = r'(<=)|(>=)|<|>|\+|-|\*|\/|\%'
+
+def t_MINUSMINUS(t):
+    r'(--)'
+    return t
 
 def t_NUM(t):
     r'-?\d+'
     return t
 
 def t_ID(t):
-    r'[a-zA-Z]+'
+    r'[A-Z]+'
+    return t
+
+def t_PALAVRA(t):
+    r'[a-z]+'
     return t
 
 t_ignore = ' \t\n' #ignora espaços, tabs e paragrafos

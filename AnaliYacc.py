@@ -72,10 +72,20 @@ def p_Comp5(p):
     """Comp : ID"""
     appendToArray(f"pusha {p[1]}")
     appendToArray("call")
+    appendToArray(f"pop {parser.funtionNames[p[1]]}")
+    appendToArray(f"pushg {list(parser.funtionNames.keys()).index(p[1])}")
 
-def p_Func1(p):
-    """Func : ':' ID Definition"""
-    parser.funtionNames.append(p[2])
+def p_Func(p):
+    """Func : ':' ID '(' Args MINUSMINUS PALAVRA ')' Definition"""
+    parser.funtionNames[p[2]] = p[4]
+
+def p_Args1(p):
+    """Args : """
+    p[0] = 0
+
+def p_Args2(p):
+    """Args : Args PALAVRA"""
+    p[0] = p[1] + 1
 
 def p_Definition(p):
     """Definition : Exp ';'"""
@@ -89,7 +99,7 @@ parser = yacc.yacc()
 parser.success = True
 parser.suport = [] #suporte para a construção de codigo
 parser.commands = [[]] #comandos de execução pos 0 outros são funcoes
-parser.funtionNames = [] #nomes das funções por ordem
+parser.funtionNames = {} #nomes das funções por ordem e o numero de argumentos que têm
 
 
 data = ""
@@ -108,18 +118,30 @@ print("stack at the end:")
 #    print(elem)
 if parser.success:
     i = 1
+    numeroArgumentos = 0
     with open(sys.argv[2], "w") as outputFile:
-        for _ in parser.funtionNames:
+        #declarar variaveis iniciais
+        for _ in parser.funtionNames.keys():
             outputFile.write("pushi 0\n")
+        #pôr o codigo a executar
         outputFile.write("start\n")
         for elem in parser.commands[0]:
             outputFile.write(f"\t{elem}\n")
         outputFile.write("stop\n")
-
+        #pôr a definição das funções
         while i < len(parser.commands):
-            outputFile.write(f"{parser.funtionNames[i-1]}:\n")
+            #pôr a parte inicial e os loads de argumentos
+            name = list(parser.funtionNames.keys())[i-1]
+            outputFile.write(f"{name}:\n")
+            numeroArgumentos = parser.funtionNames[name]
+            while numeroArgumentos > 0:
+                outputFile.write(f"\tpushfp\n\tload -{numeroArgumentos}\n")
+                numeroArgumentos -= 1
+            #pôr as instruções
             for elem in parser.commands[i]:
                 outputFile.write(f"\t{elem}\n")
+            #guardar na memoria e return
+            outputFile.write(f"\tstoreg{i-1}\n")
             outputFile.write("\treturn\n")
             i+=1
     print(f"Parsing terminou com sucesso, resultado escrito em {sys.argv[2]}")
