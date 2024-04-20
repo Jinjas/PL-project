@@ -14,6 +14,18 @@ João Paulo
 
 ### In Progress
 
+#### Implemented
+
+- Suporte a todas as expressões aritméticas: soma, adição, subtração, divisão, resto da divisão inteira;
+- Suporte à criação de funções;
+- Suporte ao printde carateres e strings (., ." string", emit, char);
+
+#### Future work
+
+- Suporte a condicionais;
+- Suporte a ciclos;
+- Suporte a variáveis;
+
 ---
 
 ### usage:
@@ -21,7 +33,7 @@ João Paulo
 to execute:
 
 ```sh
-    python3 .\AnaliYacc.py input.txt output.txt
+python3 .\AnaliYacc.py input.txt output.txt
 ```
 
 Available inputs:
