@@ -2,14 +2,8 @@ import sys
 import ply.yacc as yacc
 from AnaliLex import tokens
 
-def appendToArray(thing,id):
-    if id == 0:
-        parser.suport.append(thing)
-    elif parser.activeIfs[id-1][2]:
-        parser.activeIfs[id-1][0].append(thing)
-    else:
-        parser.activeIfs[id-1][1].append(thing)
-
+def appendToArray(thing):
+    parser.suport.append(thing)
 
 def popFromArray():
     return parser.suport.pop()
@@ -38,132 +32,129 @@ def p_Exp2(p):
 
 def p_Comp1(p):
     """Comp : NUM"""
-    appendToArray(f"pushi {p[1]}",len(parser.activeIfs))
+    appendToArray(f"pushi {p[1]}")
 
 def p_Comp2(p):
     """Comp : SINAL"""
     if(p[1] == '+'):
-        appendToArray("add",len(parser.activeIfs))
+        appendToArray("add")
 
     elif(p[1] == '-'):
-        appendToArray("sub",len(parser.activeIfs))
+        appendToArray("sub")
 
     elif(p[1] == '*'):
-        appendToArray("mul",len(parser.activeIfs))
+        appendToArray("mul")
 
     elif(p[1] == '/'):
-        appendToArray("div",len(parser.activeIfs))
+        appendToArray("div")
 
     elif(p[1] == '%'):
-        appendToArray("mod",len(parser.activeIfs))
+        appendToArray("mod")
 
     elif(p[1] == '<='):
-        appendToArray("infeq",len(parser.activeIfs))
+        appendToArray("infeq")
 
     elif(p[1] == '>='):
-        appendToArray("supeq",len(parser.activeIfs))
+        appendToArray("supeq")
 
     elif(p[1] == '<'):
-        appendToArray("INF",len(parser.activeIfs))
+        appendToArray("INF")
 
     elif(p[1] == '>'):  
-        appendToArray("sup",len(parser.activeIfs))
+        appendToArray("sup")
 
     elif(p[1] == '='):  
-        appendToArray("equal",len(parser.activeIfs))
+        appendToArray("equal")
 
 def p_Comp3(p):
     """Comp : '(' Exp ')'"""
 
 def p_Comp4(p):
     """Comp : '.'"""
-    appendToArray("writei",len(parser.activeIfs))
+    appendToArray("writei")
 
 def p_Comp5(p):
     """Comp : '.' TEXTO """
-    appendToArray(f"pushs {p[2]}",len(parser.activeIfs))
-    appendToArray("writes",len(parser.activeIfs))
+    appendToArray(f"pushs {p[2]}")
+    appendToArray("writes")
 
 def p_Comp6(p):
     """Comp : CHAR CHR"""
-    appendToArray(f"pushi {ord(p[2])}",len(parser.activeIfs))
+    appendToArray(f"pushi {ord(p[2])}")
 
 def p_Comp7(p):
     """Comp : EMIT"""
     poped = popFromArray()
     print (poped)
-    appendToArray(f"pushs \"{chr(int(poped[6:]))}\"",len(parser.activeIfs))
-    appendToArray("writes",len(parser.activeIfs))
+    appendToArray(f"pushs \"{chr(int(poped[6:]))}\"")
+    appendToArray("writes")
 
 def p_Comp8(p):
     """Comp : DUP"""
-    appendToArray("dup 1",len(parser.activeIfs))
+    appendToArray("dup 1")
 
 def p_Comp9(p):
     """Comp : CR"""
-    appendToArray("WRITELN",len(parser.activeIfs))
+    appendToArray("WRITELN")
 
 def p_Comp10(p):
     """Comp : KEY"""
-    appendToArray("read",len(parser.activeIfs))
+    appendToArray("read")
 
 def p_Comp11(p):
     """Comp : SPACE"""
-    appendToArray("pushs \" \"",len(parser.activeIfs))
-    appendToArray("writes",len(parser.activeIfs))
+    appendToArray("pushs \" \"")
+    appendToArray("writes")
 
 def p_Comp12(p):
     """Comp : SPACES"""
     times=int(popFromArray()[6:])
-    appendToArray(f"pushs \"{' ' * times}\"",len(parser.activeIfs))
-    appendToArray("writes",len(parser.activeIfs))
+    appendToArray(f"pushs \"{' ' * times}\"")
+    appendToArray("writes")
 
 def p_Comp13(p):
     """Comp : ATOI"""
-    appendToArray("atoi",len(parser.activeIfs))
+    appendToArray("atoi")
 
 def p_Comp14(p):
     """Comp : If Exp EnfOfIf"""
-    pos = len(parser.activeIfs)-1
-    id = parser.numberOfIfs-len(parser.activeIfs)+1
-    appendToArray(f"jz endif{id}",pos)
-    for elem in parser.activeIfs[pos][0][:-1]:
-        appendToArray(elem,pos)
-    appendToArray(f"{parser.activeIfs[pos][0][-1]}\nendif{id}:",pos)
-    parser.activeIfs.pop()
-
+    
 def p_Comp15(p):
     """Comp : If Exp StartOfELse Exp EnfOfIf"""
-    pos = len(parser.activeIfs)-1
-    id = parser.numberOfIfs-len(parser.activeIfs)+1
-    appendToArray(f"jz else{id}",pos)
-    for elem in parser.activeIfs[pos][0]:
-        appendToArray(elem,pos)
-    appendToArray(f"jump endif{id}\nelse{id}:",pos)
-    for elem in parser.activeIfs[pos][1][:-1]:
-        appendToArray(elem,pos)
-    appendToArray(f"{parser.activeIfs[pos][1][-1]}\nendif{id}:",pos)
-    parser.activeIfs.pop()
 
 def p_Comp16(p):
     """Comp : ID"""
-    appendToArray(f"pusha {p[1]}",len(parser.activeIfs))
-    appendToArray("call",len(parser.activeIfs))
+    appendToArray(f"pusha {p[1]}")
+    appendToArray("call")
     if parser.funtionNames[p[1]] != 0:
-        appendToArray(f"pop {parser.funtionNames[p[1]]}",len(parser.activeIfs))
-    appendToArray(f"pushg {list(parser.funtionNames.keys()).index(p[1])}",len(parser.activeIfs))
+        appendToArray(f"pop {parser.funtionNames[p[1]]}")
+    appendToArray(f"pushg {list(parser.funtionNames.keys()).index(p[1])}")
+
 
 def p_If(p):
     """If : IF"""
     parser.numberOfIfs +=1
-    parser.activeIfs.append([[],[],1])
+    parser.activeIfs.append([1,parser.numberOfIfs])
+
+    id = parser.activeIfs[len(parser.activeIfs)-1][1]
+    appendToArray(f"jz else{id}")
 
 def p_StartOfELse(p):
     """StartOfELse : ELSE"""
-    parser.activeIfs[-1][2] = 0
+    id = parser.activeIfs[len(parser.activeIfs)-1][1]
+    parser.activeIfs[len(parser.activeIfs)-1][0] = 0
+    appendToArray(f"jump endif{id}\nelse{id}:")
 
 def p_EnfOfIf(p):
     """EnfOfIf : THEN"""
+
+    id = parser.activeIfs[len(parser.activeIfs)-1][1]
+    poped = popFromArray()
+    if parser.activeIfs[len(parser.activeIfs)-1][0] == 0:
+        appendToArray(f"{poped}\nendif{id}:")
+    else:
+        appendToArray(f"{poped}\nelse{id}:")
+    parser.activeIfs.pop()
 
 def p_Func(p):
     """Func : ':' ID '(' Args MINUSMINUS PALAVRA ')' Definition"""
@@ -190,7 +181,7 @@ parser.success = True
 parser.suport = [] #suporte para a construção de codigo
 parser.commands = [[]] #comandos de execução pos 0 outros são funcoes
 parser.funtionNames = {} #nomes das funções por ordem e o numero de argumentos que têm
-parser.activeIfs =[] # exec para o normal, exec para o else
+parser.activeIfs = [] # exec para o normal, exec para o else
 parser.numberOfIfs = 0 
 
 
