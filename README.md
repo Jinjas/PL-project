@@ -65,6 +65,7 @@ João Paulo
 
 - BEGIN Exp Condition UNTIL
 - BEGIN Exp Condition WHILE Exp REPEAT
+- Final_value Initial_value DO Exp LOOP
 
 ## USAGE:
 
@@ -109,4 +110,8 @@ CR
 : COUNTTOTENA (a -- b) BEGIN DUP . 1 + DUP 10 = UNTIL 0;
 1 COUNTTOTENA
 
+
+10 0 DO
+    ." Loop iteration: " DUP .
+LOOP
 ```
