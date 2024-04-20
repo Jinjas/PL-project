@@ -15,8 +15,11 @@ tokens = (
     'CHR',
     'EMIT',
     'DUP',
-    'CR'
-
+    'CR',
+    'KEY',
+    'SPACES',
+    'SPACE',
+    'ATOI'
 )
 
 literals= ['(',')','.',';',':','"']
@@ -36,7 +39,23 @@ def t_INITIAL_DUP(t):
     return t
 
 def t_INITIAL_CR(t):
-    r'CR'
+    r'CR|cr'
+    return t
+
+def t_INITIAL_KEY(t):
+    r'KEY'
+    return t
+
+def t_INITIAL_SPACES(t):
+    r'SPACES'
+    return t
+
+def t_INITIAL_SPACE(t):
+    r'SPACE'
+    return t
+
+def t_INITIAL_ATOI(t):
+    r'ATOI'
     return t
 
 def t_getchar_CHR(t):

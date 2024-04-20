@@ -1,8 +1,12 @@
 start
-	pushi 2
-	pushi 2
+	read
+	atoi
+	dup 1
 	writei
-	pushs "\n"
+	pushs "          "
+	writes
+	WRITELN
+	pushs " "
 	writes
 	writei
 stop

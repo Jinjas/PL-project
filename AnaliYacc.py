@@ -81,21 +81,39 @@ def p_Comp6(p):
 
 def p_Comp7(p):
     """Comp : EMIT"""
-    appendToArray(f"pushs \"{chr(int(popFromArray()[6:]))}\"")
+    poped = popFromArray()
+    print (poped)
+    appendToArray(f"pushs \"{chr(int(poped[6:]))}\"")
     appendToArray("writes")
 
 def p_Comp8(p):
     """Comp : DUP"""
-    last=popFromArray()
-    appendToArray(f"{last}")
-    appendToArray(f"{last}")
+    appendToArray("dup 1")
 
 def p_Comp9(p):
     """Comp : CR"""
-    appendToArray("pushs \"\\n\"")
-    appendToArray("writes")
+    appendToArray("WRITELN")
 
 def p_Comp10(p):
+    """Comp : KEY"""
+    appendToArray("read")
+
+def p_Comp11(p):
+    """Comp : SPACE"""
+    appendToArray("pushs \" \"")
+    appendToArray("writes")
+
+def p_Comp12(p):
+    """Comp : SPACES"""
+    times=int(popFromArray()[6:])
+    appendToArray(f"pushs \"{' ' * times}\"")
+    appendToArray("writes")
+
+def p_Comp13(p):
+    """Comp : ATOI"""
+    appendToArray("atoi")
+
+def p_Comp14(p):
     """Comp : ID"""
     appendToArray(f"pusha {p[1]}")
     appendToArray("call")
