@@ -58,15 +58,15 @@ def t_INITIAL_SPACE(t):
     return t
 
 def t_INITIAL_IF(t):
-    r'IF'
+    r'IF|if'
     return t
 
 def t_INITIAL_THEN(t):
-    r'THEN'
+    r'THEN|then'
     return t
 
 def t_INITIAL_ELSE(t):
-    r'ELSE'
+    r'ELSE|else'
     return t
 
 def t_INITIAL_ATOI(t):
