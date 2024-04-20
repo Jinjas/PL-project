@@ -14,7 +14,9 @@ tokens = (
     'CHAR',
     'CHR',
     'EMIT',
-    'DUP'
+    'DUP',
+    'CR'
+
 )
 
 literals= ['(',')','.',';',':','"']
@@ -31,6 +33,10 @@ def t_INITIAL_EMIT(t):
 
 def t_INITIAL_DUP(t):
     r'DUP'
+    return t
+
+def t_INITIAL_CR(t):
+    r'CR'
     return t
 
 def t_getchar_CHR(t):

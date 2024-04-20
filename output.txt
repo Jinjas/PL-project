@@ -1,13 +1,8 @@
 start
-	pushi 87
+	pushi 2
+	pushi 2
 	writei
-	pushi 37
-	pushs "%"
+	pushs "\n"
 	writes
 	writei
-	pushi 65
-	pushi 65
-	writei
-	pushs " "
-	writes
 stop

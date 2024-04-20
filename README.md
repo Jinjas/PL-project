@@ -48,10 +48,12 @@ Available inputs:
 : TOFU ( -- str) ." Yummy bean curd!" 1;
 TOFU
 
+2 DUP . CR .
 
 CHAR W .
 CHAR W EMIT
 
 2 .
 . " ola!"
+
 ```

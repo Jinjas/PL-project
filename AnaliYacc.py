@@ -91,6 +91,11 @@ def p_Comp8(p):
     appendToArray(f"{last}")
 
 def p_Comp9(p):
+    """Comp : CR"""
+    appendToArray("pushs \"\\n\"")
+    appendToArray("writes")
+
+def p_Comp10(p):
     """Comp : ID"""
     appendToArray(f"pusha {p[1]}")
     appendToArray("call")
