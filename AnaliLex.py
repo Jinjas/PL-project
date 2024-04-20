@@ -22,7 +22,11 @@ tokens = (
     'ATOI',
     'IF',
     'THEN',
-    'ELSE'
+    'ELSE',
+    'BEGIN',
+    'UNTIL',
+    'WHILE',
+    'REPEAT'
 )
 
 literals= ['(',')','.',';',':','"']
@@ -71,6 +75,22 @@ def t_INITIAL_ELSE(t):
 
 def t_INITIAL_ATOI(t):
     r'ATOI'
+    return t
+
+def t_INITIAL_BEGIN(t):
+    r'BEGIN'
+    return t
+
+def t_INITIAL_REPEAT(t):
+    r'REPEAT'
+    return t
+
+def t_INITIAL_UNTIL(t):
+    r'UNTIL'
+    return t
+
+def t_INITIAL_WHILE(t):
+    r'WHILE'
     return t
 
 def t_getchar_CHR(t):

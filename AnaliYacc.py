@@ -34,10 +34,12 @@ def p_Exp1(p):
 def p_Exp2(p):
     """Exp : Exp Comp"""
 
+# num
 def p_Comp1(p):
     """Comp : NUM"""
     appendToArray(f"pushi {p[1]}")
 
+# sinal
 def p_Comp2(p):
     """Comp : SINAL"""
     if(p[1] == '+'):
@@ -70,22 +72,27 @@ def p_Comp2(p):
     elif(p[1] == '='):  
         appendToArray("equal")
 
+# '(' exp ')'
 def p_Comp3(p):
     """Comp : '(' Exp ')'"""
 
+# '.'
 def p_Comp4(p):
     """Comp : '.'"""
     appendToArray("writei")
 
+# '.' TEXTO
 def p_Comp5(p):
     """Comp : '.' TEXTO """
     appendToArray(f"pushs {p[2]}")
     appendToArray("writes")
 
+# CHAR CHR
 def p_Comp6(p):
     """Comp : CHAR CHR"""
     appendToArray(f"pushi {ord(p[2])}")
 
+# EMIT
 def p_Comp7(p):
     """Comp : EMIT"""
     poped = popFromArray()
@@ -93,47 +100,88 @@ def p_Comp7(p):
     appendToArray(f"pushs \"{chr(int(poped[6:]))}\"")
     appendToArray("writes")
 
+# DUP
 def p_Comp8(p):
     """Comp : DUP"""
     appendToArray("dup 1")
 
+# CR
 def p_Comp9(p):
     """Comp : CR"""
     appendToArray("WRITELN")
 
+# KEY
 def p_Comp10(p):
     """Comp : KEY"""
     appendToArray("read")
 
+# SPACE
 def p_Comp11(p):
     """Comp : SPACE"""
     appendToArray("pushs \" \"")
     appendToArray("writes")
 
+# SPACES
 def p_Comp12(p):
     """Comp : SPACES"""
     times=int(popFromArray()[6:])
     appendToArray(f"pushs \"{' ' * times}\"")
     appendToArray("writes")
 
+# ATOI
 def p_Comp13(p):
     """Comp : ATOI"""
     appendToArray("atoi")
 
+# If Exp EnfOfIf
 def p_Comp14(p):
     """Comp : If Exp EnfOfIf"""
-    
+
+# If Exp StartOfELse Exp EnfOfIf
 def p_Comp15(p):
     """Comp : If Exp StartOfELse Exp EnfOfIf"""
 
+# Loop
 def p_Comp16(p):
+    """Comp : Loop"""
+
+def p_Loop(p):
+    """Loop : Begin Exp EndOfLoopBegin"""
+
+def p_Begin(p):
+    """Begin : BEGIN"""
+    parser.numberOfLoops+=1
+    parser.activeLoops.append([parser.numberOfLoops])
+    appendToArray(f"\nloop{parser.numberOfLoops}:")
+
+
+def p_EndOfLoopBegin1(p):
+    """EndOfLoopBegin : While Exp Repeat"""
+    parser.activeLoops.pop()
+
+def p_EndOfLoopBegin2(p):
+    """EndOfLoopBegin : UNTIL"""
+    appendToArray(f"jz loop{parser.activeLoops[-1][0]}")
+    parser.activeLoops.pop()
+
+def p_While(p):
+    """While : WHILE"""
+    appendToArray(f"pushi 0")
+    appendToArray(f"equal")
+    appendToArray(f"jz endLoop{parser.activeLoops[-1][0]}")
+def p_Repeat(p):
+    """Repeat : REPEAT"""
+    appendToArray(f"jump loop{parser.activeLoops[-1][0]}\nendLoop{parser.activeLoops[-1][0]}:")
+
+
+# ID
+def p_Comp17(p):
     """Comp : ID"""
     appendToArray(f"pusha {p[1]}")
     appendToArray("call")
     if parser.funtionNames[p[1]] != 0:
         appendToArray(f"pop {parser.funtionNames[p[1]]}")
     appendToArray(f"pushg {list(parser.funtionNames.keys()).index(p[1])}")
-
 
 def p_If(p):
     """If : IF"""
@@ -187,7 +235,8 @@ parser.commands = [[]] #comandos de execução pos 0 outros são funcoes
 parser.funtionNames = {} #nomes das funções por ordem e o numero de argumentos que têm
 parser.activeIfs = [] # exec para o normal, exec para o else
 parser.numberOfIfs = 0 
-
+parser.numberOfLoops = 0
+parser.activeLoops = []
 
 data = ""
 
