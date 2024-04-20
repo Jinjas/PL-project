@@ -4,9 +4,13 @@ from AnaliLex import tokens
 
 def appendToArray(thing):
     parser.suport.append(thing)
+    return len(parser.suport)-1
 
 def popFromArray():
     return parser.suport.pop()
+
+def changeFromArray(pos, newThing):
+    parser.suport[pos] = newThing
 
 def p_Frase1(p):
     """Frase : Frase Exp"""
@@ -137,12 +141,15 @@ def p_If(p):
     parser.activeIfs.append([1,parser.numberOfIfs])
 
     id = parser.activeIfs[len(parser.activeIfs)-1][1]
-    appendToArray(f"jz else{id}")
+
+    parser.activeIfs[len(parser.activeIfs)-1][0] = appendToArray(f"jz endif{id}")
 
 def p_StartOfELse(p):
     """StartOfELse : ELSE"""
     id = parser.activeIfs[len(parser.activeIfs)-1][1]
-    parser.activeIfs[len(parser.activeIfs)-1][0] = 0
+    
+    changeFromArray(parser.activeIfs[len(parser.activeIfs)-1][0], f"jz else{id}")
+
     appendToArray(f"jump endif{id}\nelse{id}:")
 
 def p_EnfOfIf(p):
@@ -150,10 +157,7 @@ def p_EnfOfIf(p):
 
     id = parser.activeIfs[len(parser.activeIfs)-1][1]
     poped = popFromArray()
-    if parser.activeIfs[len(parser.activeIfs)-1][0] == 0:
-        appendToArray(f"{poped}\nendif{id}:")
-    else:
-        appendToArray(f"{poped}\nelse{id}:")
+    appendToArray(f"{poped}\nendif{id}:")
     parser.activeIfs.pop()
 
 def p_Func(p):
