@@ -1,20 +1,37 @@
-pushi 6
-pushi 13
-mul
-pushi 4
-pushi 2
-mul
-pushi 7
-mul
-sub
-writei
-pushi 6
-pushi 2
-add
-pushi 2
-mul
-pushi 7
-mul
-pushi 1
-sub
-writei
+pushi 0
+pushi 0
+start
+	pushi 6
+	pushi 13
+	mul
+	pushi 4
+	pushi 2
+	mul
+	pushi 7
+	mul
+	sub
+	writei
+	pushi 6
+	pushi 2
+	add
+	pushi 2
+	mul
+	pushi 7
+	mul
+	pushi 1
+	sub
+	writei
+	pushi 2
+	pushi 4
+	pusha AVERAGE
+	call
+stop
+AVERAGE:
+	add
+	pushi 2
+	div
+	return
+macarron:
+	pushi 2
+	sub
+	return
