@@ -58,6 +58,14 @@ João Paulo
 
 - : FUNTION_NAME (arg1 arg2 ...argn -- ret) Definition ;
 
+### INPUT/OUTPUTS
+
+- . (print an integer)
+- ." Texto" (print the Texto)
+- KEY (read from input)
+- CHAR C (get the ASCII value of C)
+- EMIT (print the corresponding character of the integer behind)
+
 ### Conditions
 
 - Exp IF Expression (if true) ELSE Expression (if false) THEN
@@ -68,6 +76,14 @@ João Paulo
 - BEGIN Exp Condition UNTIL
 - BEGIN Exp Condition WHILE Exp REPEAT
 - Final_value Initial_value DO Exp LOOP
+
+### Extra funtions
+
+- SPACE (\s)
+- SPACES (\s \* the integer before the funtion call)
+- CR (\n)
+- ATOI (string to integer)
+- DUP (duplecate something 1 time)
 
 ## USAGE:
 
