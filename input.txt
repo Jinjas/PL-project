@@ -1,6 +1,8 @@
 VARIABLE OLA
 VARIABLE SIM
+: AVERAGE ( a -- avg) SIM @ + 2/ ;
 
-OLA !
+1 OLA !
+3 SIM !
 
-1 SIM @
+OLA @ AVERAGE .

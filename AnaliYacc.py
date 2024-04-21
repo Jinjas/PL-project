@@ -53,6 +53,7 @@ def p_Comp2(p):
 
     elif(p[1] == '/'):
         appendToArray("div")
+        appendToArray("ftoi")
 
     elif(p[1] == '%'):
         appendToArray("mod")
@@ -152,33 +153,37 @@ def p_Comp16(p):
 
 def p_Comp17(p):
     """Comp : VARIABLE ID"""
-    if p[2] in parser.vars:
+    if p[2] in parser.funtionANDVarNames:
         parser.success = False
-        print(f"Variável '{p[2]}' já existe!")
+        print(f"Nome '{p[2]}' já atribuido!")
     else:
-        parser.vars[p[2]] = 0
+        parser.funtionANDVarNames[p[2]] = 0
 def p_Comp18(p):
     """Comp : ID '!'"""
-    if p[1] not in parser.vars:
+    if p[1] not in parser.funtionANDVarNames:
         parser.success = False
-        print(f"Variável '{p[1]}' não existe!")
+        print(f"Nome '{p[1]}' não atribuido!")
     else:
-        print("guardar valor em: ",p[1]) ##FALTA FAZER AQUI A FORMA DE GUARDAR O VALOR
+        appendToArray(f"storeg {list(parser.funtionANDVarNames.keys()).index(p[1])}")
 def p_Comp19(p):
     """Comp : ID '@'"""
-    if p[1] not in parser.vars:
+    if p[1] not in parser.funtionANDVarNames:
         parser.success = False
         print(f"Variável '{p[1]}' não existe!")
     else:
-        print("ir buscar valor de: ",p[1]) ##FALTA FAZER AQUI A FORMA DE GUARDAR O VALOR
+        appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(p[1])}")
 # ID
 def p_Comp20(p):
     """Comp : ID"""
-    appendToArray(f"pusha {p[1]}")
-    appendToArray("call")
-    if parser.funtionNames[p[1]] != 0:
-        appendToArray(f"pop {parser.funtionNames[p[1]]}")
-    appendToArray(f"pushg {list(parser.funtionNames.keys()).index(p[1])}")
+    if p[1] not in parser.funtionANDVarNames:
+        parser.success = False
+        print(f"Variável '{p[1]}' não existe!")
+    else:
+        appendToArray(f"pusha {p[1]}")
+        appendToArray("call")
+        if parser.funtionANDVarNames[p[1]] != 0:
+            appendToArray(f"pop {parser.funtionANDVarNames[p[1]]}")
+        appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(p[1])}")
 
 def p_Loop1(p):
     """Loop : Begin Exp EndOfLoopBegin"""
@@ -256,7 +261,9 @@ def p_EnfOfIf(p):
 
 def p_Func(p):
     """Func : ':' ID '(' Args MINUSMINUS PALAVRA ')' Definition"""
-    parser.funtionNames[p[2]] = p[4]
+    print("wtf",p[4])
+    parser.funtionANDVarNames[p[2]] = p[4]
+    parser.funtionNames.append(p[2])
 
 def p_Args1(p):
     """Args : """
@@ -278,12 +285,12 @@ parser = yacc.yacc()
 parser.success = True
 parser.suport = [] #suporte para a construção de codigo
 parser.commands = [[]] #comandos de execução pos 0 outros são funcoes
-parser.funtionNames = {} #nomes das funções por ordem e o numero de argumentos que têm
+parser.funtionANDVarNames = {} #nomes das funções por ordem e o numero de argumentos que têm
+parser.funtionNames = [] #nomes das funções por ordem e o numero de argumentos que têm
 parser.activeIfs = [] # exec para o normal, exec para o else
 parser.numberOfIfs = 0 
 parser.numberOfLoops = 0
 parser.activeLoops = []
-parser.vars = {}
 
 data = ""
 
@@ -293,17 +300,13 @@ with open(sys.argv[1], "r") as inputFile:
 parser.parse(data)
 
 # Verifica se o parse foi bem-sucedido e imprime o resultado formatado
-print("vars at the end:")
-
-for key in parser.vars.keys():
-    print(f"{key} = {parser.vars[key]}") # forma de percorrer as variaveis, à semelhança dos returns das funções é preciso iniciar aqui sendo que são iniciadas depois de todos os returns de funções
 
 if parser.success:
     i = 1
     numeroArgumentos = 0
     with open(sys.argv[2], "w") as outputFile:
         #declarar variaveis iniciais
-        for _ in parser.funtionNames.keys():
+        for _ in parser.funtionANDVarNames.keys():
             outputFile.write("pushi 0\n")
         #pôr o codigo a executar
         outputFile.write("start\n")
@@ -313,9 +316,9 @@ if parser.success:
         #pôr a definição das funções
         while i < len(parser.commands):
             #pôr a parte inicial e os loads de argumentos
-            name = list(parser.funtionNames.keys())[i-1]
+            name = parser.funtionNames[i-1]
             outputFile.write(f"{name}:\n")
-            numeroArgumentos = parser.funtionNames[name]
+            numeroArgumentos = parser.funtionANDVarNames[name]
             while numeroArgumentos > 0:
                 outputFile.write(f"\tpushfp\n\tload -{numeroArgumentos}\n")
                 numeroArgumentos -= 1
@@ -323,7 +326,7 @@ if parser.success:
             for elem in parser.commands[i]:
                 outputFile.write(f"\t{elem}\n")
             #guardar na memoria e return
-            outputFile.write(f"\tstoreg{i-1}\n")
+            outputFile.write(f"\tstoreg{list(parser.funtionANDVarNames.keys()).index(name)}\n")
             outputFile.write("\treturn\n")
             i+=1
     print(f"Parsing terminou com sucesso, resultado escrito em {sys.argv[2]}")

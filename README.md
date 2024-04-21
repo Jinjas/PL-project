@@ -35,13 +35,20 @@ João Paulo
 
 - NUM (integers)
 - ID (funtion invocations)
+- VARS (Variables invocations)
+
+### Variables
+
+- VARIABLE Var_Name (definition of a variable)
+- Var_Name ! (define the value of Var_Name to the value of the integer before the funtion call)
+- Var_Name @ (puts on the stack the value saved in Var_Name)
 
 ### Integer Operations
 
 - \+
 - \-
 - \*
-- /
+- / (integer division)
 - %
 
 ### Logic Operations
@@ -101,6 +108,16 @@ Available inputs:
 : AVERAGE ( a a -- avg) + 2/ ;
 : POTATO ( a -- pau ) + 2/ ;
 2 4 AVERAGE .
+
+VARIABLE OLA
+VARIABLE SIM
+: AVERAGE ( a -- avg) SIM @ + 2/ ;
+
+1 OLA !
+3 SIM !
+
+OLA @ AVERAGE .
+
 
 : TOFU ( -- str) ." Yummy bean curd!" 1 ;
 TOFU
