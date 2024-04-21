@@ -33,6 +33,10 @@ tokens = (
 
 literals= ['(',')','.',';',':','"']
 
+def t_INITIAL_MINUSMINUS(t):
+    r'--'
+    return t
+
 def t_INITIAL_SINAL(t):
     r'(<=)|(>=)|<|>|=|\+|-|\*|\/|\%|AND|OR'
     return t
@@ -111,9 +115,6 @@ def t_getchar_CHR(t):
     return t
 
 
-def t_INITIAL_MINUSMINUS(t):
-    r'(--)'
-    return t
 
 def t_INITIAL_NUM(t):
     r'-?\d+'
