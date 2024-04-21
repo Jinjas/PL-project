@@ -28,10 +28,11 @@ tokens = (
     'WHILE',
     'REPEAT',
     'DO',
-    'LOOP'
+    'LOOP',
+    'VARIABLE'
 )
 
-literals= ['(',')','.',';',':','"']
+literals= ['(',')','.',';',':','"','!','@']
 
 def t_INITIAL_MINUSMINUS(t):
     r'--'
@@ -44,6 +45,11 @@ def t_INITIAL_CHAR(t):
     r'CHAR'
     t.lexer.begin('getchar')
     return t
+
+def t_INITIAL_VARIABLE(t):
+    r'VARIABLE'
+    return t
+
 def t_INITIAL_EMIT(t):
     r'EMIT'
     return t

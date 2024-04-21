@@ -1,5 +1,6 @@
-1 2 +
+VARIABLE OLA
+VARIABLE SIM
 
-: EQUALS (a b -- c) = IF ." Sao iguais!" ELSE ." Sao diferentes" THEN 0;
+OLA !
 
-1 2 EQUALS
+1 SIM @

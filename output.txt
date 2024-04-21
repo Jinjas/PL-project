@@ -1,29 +1,3 @@
-pushi 0
 start
 	pushi 1
-	pushi 2
-	add
-	pushi 1
-	pushi 2
-	pusha EQUALS
-	call
-	pop 2
-	pushg 0
 stop
-EQUALS:
-	pushfp
-	load -2
-	pushfp
-	load -1
-	equal
-	jz else1
-	pushs " Sao iguais!"
-	writes
-	jump endif1
-else1:
-	pushs " Sao diferentes"
-	writes
-endif1:
-	pushi 0
-	storeg0
-	return

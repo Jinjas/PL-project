@@ -102,7 +102,6 @@ def p_Comp6(p):
 def p_Comp7(p):
     """Comp : EMIT"""
     poped = popFromArray()
-    print (poped)
     appendToArray(f"pushs \"{chr(int(poped[6:]))}\"")
     appendToArray("writes")
 
@@ -151,6 +150,36 @@ def p_Comp15(p):
 def p_Comp16(p):
     """Comp : Loop"""
 
+def p_Comp17(p):
+    """Comp : VARIABLE ID"""
+    if p[2] in parser.vars:
+        parser.success = False
+        print(f"Variável '{p[2]}' já existe!")
+    else:
+        parser.vars[p[2]] = 0
+def p_Comp18(p):
+    """Comp : ID '!'"""
+    if p[1] not in parser.vars:
+        parser.success = False
+        print(f"Variável '{p[1]}' não existe!")
+    else:
+        print("guardar valor em: ",p[1]) ##FALTA FAZER AQUI A FORMA DE GUARDAR O VALOR
+def p_Comp19(p):
+    """Comp : ID '@'"""
+    if p[1] not in parser.vars:
+        parser.success = False
+        print(f"Variável '{p[1]}' não existe!")
+    else:
+        print("ir buscar valor de: ",p[1]) ##FALTA FAZER AQUI A FORMA DE GUARDAR O VALOR
+# ID
+def p_Comp20(p):
+    """Comp : ID"""
+    appendToArray(f"pusha {p[1]}")
+    appendToArray("call")
+    if parser.funtionNames[p[1]] != 0:
+        appendToArray(f"pop {parser.funtionNames[p[1]]}")
+    appendToArray(f"pushg {list(parser.funtionNames.keys()).index(p[1])}")
+
 def p_Loop1(p):
     """Loop : Begin Exp EndOfLoopBegin"""
 def p_Loop2(p):
@@ -178,7 +207,6 @@ def p_While(p):
     """While : WHILE"""
     appendToArray(f"pushi 0")
     appendToArray(f"equal")
-    appendToArray(f"jz endLoop{parser.activeLoops[-1][0]}")
 def p_Repeat(p):
     """Repeat : REPEAT"""
     appendToArray(f"jump loop{parser.activeLoops[-1][0]}\nendLoop{parser.activeLoops[-1][0]}:")
@@ -200,15 +228,6 @@ def p_EndOfLoopDo(p):
     appendToArray("equal")
     appendToArray(f"jz loop{parser.activeLoops[-1][0]}")
 
-
-# ID
-def p_Comp17(p):
-    """Comp : ID"""
-    appendToArray(f"pusha {p[1]}")
-    appendToArray("call")
-    if parser.funtionNames[p[1]] != 0:
-        appendToArray(f"pop {parser.funtionNames[p[1]]}")
-    appendToArray(f"pushg {list(parser.funtionNames.keys()).index(p[1])}")
 
 def p_If(p):
     """If : IF"""
@@ -264,6 +283,7 @@ parser.activeIfs = [] # exec para o normal, exec para o else
 parser.numberOfIfs = 0 
 parser.numberOfLoops = 0
 parser.activeLoops = []
+parser.vars = {}
 
 data = ""
 
@@ -273,7 +293,11 @@ with open(sys.argv[1], "r") as inputFile:
 parser.parse(data)
 
 # Verifica se o parse foi bem-sucedido e imprime o resultado formatado
-print("stack at the end:")
+print("vars at the end:")
+
+for key in parser.vars.keys():
+    print(f"{key} = {parser.vars[key]}") # forma de percorrer as variaveis, à semelhança dos returns das funções é preciso iniciar aqui sendo que são iniciadas depois de todos os returns de funções
+
 if parser.success:
     i = 1
     numeroArgumentos = 0
