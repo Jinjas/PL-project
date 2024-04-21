@@ -71,6 +71,12 @@ def p_Comp2(p):
 
     elif(p[1] == '='):  
         appendToArray("equal")
+    
+    elif(p[1] == 'AND'):  
+        appendToArray("and")
+
+    elif(p[1] == 'OR'):  
+        appendToArray("or")
 
 # '(' exp ')'
 def p_Comp3(p):

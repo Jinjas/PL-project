@@ -33,8 +33,9 @@ tokens = (
 
 literals= ['(',')','.',';',':','"']
 
-t_INITIAL_SINAL = r'(<=)|(>=)|<|>|=|\+|-|\*|\/|\%'
-
+def t_INITIAL_SINAL(t):
+    r'(<=)|(>=)|<|>|=|\+|-|\*|\/|\%|AND|OR'
+    return t
 def t_INITIAL_CHAR(t):
     r'CHAR'
     t.lexer.begin('getchar')

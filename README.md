@@ -51,6 +51,8 @@ João Paulo
 - <
 - <=
 - \>=
+- AND
+- OR
 
 ### Funtions
 
@@ -94,6 +96,8 @@ CHAR W EMIT
 
 2 .
 . " ola!"
+
+1 1 1 = 1 2 = AND 1 1 = 1 2 = AND OR .
 
 1 1 = IF ." Sao iguais!" THEN
 1 1 = IF ." Sao iguais!" ELSE ." Sao diferentes" THEN
