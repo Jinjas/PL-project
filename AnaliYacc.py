@@ -150,7 +150,7 @@ def p_Comp15(p):
 # Loop
 def p_Comp16(p):
     """Comp : Loop"""
-
+# VARIABLE ID
 def p_Comp17(p):
     """Comp : VARIABLE ID"""
     if p[2] in parser.funtionANDVarNames:
@@ -158,6 +158,7 @@ def p_Comp17(p):
         print(f"Nome '{p[2]}' já atribuido!")
     else:
         parser.funtionANDVarNames[p[2]] = 0
+# id '!'
 def p_Comp18(p):
     """Comp : ID '!'"""
     if p[1] not in parser.funtionANDVarNames:
@@ -165,6 +166,7 @@ def p_Comp18(p):
         print(f"Nome '{p[1]}' não atribuido!")
     else:
         appendToArray(f"storeg {list(parser.funtionANDVarNames.keys()).index(p[1])}")
+# id '@'
 def p_Comp19(p):
     """Comp : ID '@'"""
     if p[1] not in parser.funtionANDVarNames:
