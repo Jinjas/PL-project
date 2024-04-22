@@ -109,7 +109,9 @@ def p_Comp5(p):
 # CHAR CHR
 def p_Comp6(p):
     """Comp : CHAR CHR"""
-    appendToArray(f"pushi {ord(p[2])}")
+    appendToArray(f"pushs \"{p[2]}\"")
+    appendToArray("chrcode")
+
     parser.stackSize+=1
 
 # EMIT
@@ -120,9 +122,7 @@ def p_Comp7(p):
         parser.success = False
     else:
         parser.stackSize-=1
-        poped = popFromArray()
-        appendToArray(f"pushs \"{chr(int(poped[6:]))}\"")
-        appendToArray("writes")
+        appendToArray("writechr")
 
 # DUP
 def p_Comp8(p):
