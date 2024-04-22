@@ -341,7 +341,7 @@ def p_Func(p):
 def p_Args1(p):
     """Args : """
     p[0] = 0
-    parser.aux1 = parser.stackSize
+    parser.storeValue = parser.stackSize
     parser.stackSize = 0
 
 def p_Args2(p):
@@ -350,7 +350,7 @@ def p_Args2(p):
     parser.stackSize += 1
 def p_Definition(p):
     """Definition : Exp ';'"""
-    parser.stackSize = parser.aux1
+    parser.stackSize = parser.storeValue
 
 def p_error(p):
     print("Erro sintático no input!")
@@ -368,4 +368,4 @@ parser.activeIfs = [] # exec para o normal, exec para o else
 parser.numberOfIfs = 0 
 parser.numberOfLoops = 0
 parser.activeLoops = []
-parser.aux1 = 0
+parser.storeValue = 0
