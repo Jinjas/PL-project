@@ -106,17 +106,17 @@ Available inputs:
 ( 6 13 * ) ( 4 2 * 7 *) - .
 ( 6 2 + )  2 * 7 * 1- .
 : AVERAGE ( a a -- avg) + 2/ ;
-: POTATO ( a -- pau ) + 2/ ;
+: POTATO ( a -- pau ) 1 + 2/ ;
 2 4 AVERAGE .
 
 VARIABLE OLA
 VARIABLE SIM
-: AVERAGE ( a -- avg) SIM @ + 2/ ;
+: AVERAGESIM ( a -- avg) SIM @ + 2/ ;
 
 1 OLA !
 3 SIM !
 
-OLA @ AVERAGE .
+OLA @ AVERAGESIM .
 
 
 : TOFU ( -- str) ." Yummy bean curd!" 1 ;
