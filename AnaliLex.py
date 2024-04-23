@@ -15,6 +15,7 @@ tokens = (
     'CHR',
     'EMIT',
     'DUP',
+    'DROP',
     'CR',
     'KEY',
     'SPACES',
@@ -28,6 +29,7 @@ tokens = (
     'WHILE',
     'REPEAT',
     'DO',
+    'SWAP',
     'LOOP',
     'VARIABLE'
 )
@@ -53,9 +55,19 @@ def t_INITIAL_VARIABLE(t):
 def t_INITIAL_EMIT(t):
     r'EMIT'
     return t
+def t_INITIAL_DROP(t):
+    r'DROP'
+    return t
+
+def t_INITIAL_SWAP(t):
+    r'SWAP'
+    return t
 
 def t_INITIAL_DUP(t):
-    r'DUP'
+    r'[\d+]?DUP'
+    if t.value != "DUP":
+        t.value = int(t.value[:-3])
+    else :t.value = 1
     return t
 
 def t_INITIAL_CR(t):
@@ -127,7 +139,7 @@ def t_INITIAL_NUM(t):
     return t
 
 def t_INITIAL_ID(t):
-    r'[A-Z]+'
+    r'[A-Z]\w*'
     return t
 
 def t_INITIAL_PALAVRA(t):

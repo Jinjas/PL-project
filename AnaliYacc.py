@@ -42,6 +42,7 @@ def p_Comp1(p):
 # sinal
 def p_Comp2(p):
     """Comp : SINAL"""
+
     if parser.stackSize < 2:
         print(f"Erro(Signal {p[1]}) - numero de argumentos na stack insuficiente!")
         parser.success = False
@@ -114,6 +115,7 @@ def p_Comp6(p):
 
     parser.stackSize+=1
 
+
 # EMIT
 def p_Comp7(p):
     """Comp : EMIT"""
@@ -127,12 +129,13 @@ def p_Comp7(p):
 # DUP
 def p_Comp8(p):
     """Comp : DUP"""
-    if parser.stackSize < 1:
+    if parser.stackSize < p[1]:
         print(f"Erro(dup) - numero de argumentos na stack insuficiente!")
         parser.success = False
     else:
-        appendToArray("dup 1")
-        parser.stackSize+=1
+        appendToArray(f"dup {p[1]}")
+        parser.stackSize+=p[1]
+        
 
 # CR
 def p_Comp9(p):
@@ -172,19 +175,35 @@ def p_Comp13(p):
     else:
         appendToArray("atoi")
 
-# If Exp EnfOfIf
 def p_Comp14(p):
+    """Comp : SWAP"""
+    if parser.stackSize < 2:
+        print(f"Erro(SWAP) - numero de argumentos na stack insuficiente!")
+        parser.success = False
+    else:
+        appendToArray("swap")
+
+def p_Comp15(p):
+    """Comp : DROP"""
+    if parser.stackSize < 1:
+        print(f"Erro(DROP) - numero de argumentos na stack insuficiente!")
+        parser.success = False
+    else:
+        appendToArray("pop 1")
+
+# If Exp EnfOfIf
+def p_Comp16(p):
     """Comp : If Exp EnfOfIf"""
 
 # If Exp StartOfELse Exp EnfOfIf
-def p_Comp15(p):
+def p_Comp17(p):
     """Comp : If Exp StartOfELse Exp EnfOfIf"""
 
 # Loop
-def p_Comp16(p):
+def p_Comp18(p):
     """Comp : Loop"""
 # VARIABLE ID
-def p_Comp17(p):
+def p_Comp19(p):
     """Comp : VARIABLE ID"""
     if p[2] in parser.funtionANDVarNames:
         parser.success = False
@@ -192,7 +211,7 @@ def p_Comp17(p):
     else:
         parser.funtionANDVarNames[p[2]] = 0
 # id '!'
-def p_Comp18(p):
+def p_Comp20(p):
     """Comp : ID '!'"""
     if p[1] not in parser.funtionANDVarNames:
         parser.success = False
@@ -205,7 +224,7 @@ def p_Comp18(p):
             parser.stackSize-=1
             appendToArray(f"storeg {list(parser.funtionANDVarNames.keys()).index(p[1])}")
 # id '@'
-def p_Comp19(p):
+def p_Comp21(p):
     """Comp : ID '@'"""
     if p[1] not in parser.funtionANDVarNames:
         parser.success = False
@@ -214,7 +233,7 @@ def p_Comp19(p):
         appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(p[1])}")
         parser.stackSize+=1
 # ID
-def p_Comp20(p):
+def p_Comp22(p):
     """Comp : ID"""
     if p[1] not in parser.funtionANDVarNames:
         parser.success = False

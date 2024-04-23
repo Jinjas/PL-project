@@ -1,0 +1,3 @@
+: Maior2 (a b -- c) 2DUP > IF DROP ELSE SWAP DROP THEN ;
+: Maior3 (a b c -- d) Maior2 Maior2 ;
+1 2 3 Maior3 .

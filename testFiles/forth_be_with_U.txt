@@ -1,0 +1,15 @@
+: STAR ( -- a) 42 EMIT 0 ;
+: STARS ( a -- a) 0 DO STAR LOOP ;
+: MARGIN ( -- a) CR 30 SPACES 0 ;
+: BLIP ( -- a) MARGIN STAR  0;
+: IOI ( -- a) MARGIN STAR 3 SPACES STAR 0 ;
+: IIO ( -- a) MARGIN STAR STAR 3 SPACES  0;
+: OIO ( -- a) MARGIN 2 SPACES STAR 2 SPACES 0 ;
+: BAR ( -- a) MARGIN 5 STARS  0;
+: F ( -- a) BAR BLIP BAR BLIP BLIP CR  0;
+: O ( -- a) BAR IOI IOI IOI BAR CR 0;
+: R ( -- a) BAR IOI BAR IIO IOI CR 0;
+: T ( -- a) BAR OIO OIO OIO OIO CR 0;
+: H ( -- a) IOI IOI BAR IOI IOI CR 0;
+F O R T H
+
