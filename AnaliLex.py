@@ -5,11 +5,9 @@ states = (
 )
 
 tokens = (
-    'SINAL',
     'NUM',
     'ID',
     'PALAVRA',
-    'MINUSMINUS',
     'TEXTO',
     'CHAR',
     'CHR',
@@ -31,99 +29,142 @@ tokens = (
     'DO',
     'SWAP',
     'LOOP',
-    'VARIABLE'
+    'VARIABLE',
+    'PLUS',
+    'MINUS',
+    'TIMES',
+    'DIVIDE',
+    'MOD',
+    'AND',
+    'OR',
+    'BIGGER',
+    'SMALLER',
+    'EQUAL',
+    'BIGGEREQUAL',
+    'SMALLEREQUAL'
 )
 
 literals= ['(',')','.',';',':','"','!','@']
 
-def t_INITIAL_MINUSMINUS(t):
-    r'--'
+def t_INITIAL_SMALLEREQUAL(t):
+    r'(<=)'
+    return t
+def t_INITIAL_BIGGEREQUAL(t):
+    r'(>=)'
+    return t
+def t_INITIAL_SMALLER(t):
+    r'<'
+    return t
+def t_INITIAL_BIGGER(t):
+    r'>'
+    return t
+def t_INITIAL_EQUAL(t):
+    r'='
+    return t
+def t_INITIAL_PLUS(t):
+    r'\+'
+    return t
+def t_INITIAL_MINUS(t):
+    r'-'
+    return t
+def t_INITIAL_TIMES(t):
+    r'\*'
+    return t
+def t_INITIAL_DIVIDE(t):
+    r'\/'
+    return t
+def t_INITIAL_MOD(t):
+    r'\%'
+    return t
+def t_INITIAL_AND(t):
+    r'AND'
+    return t
+def t_INITIAL_OR(t):
+    r'OR'
     return t
 
-def t_INITIAL_SINAL(t):
-    r'(<=)|(>=)|<|>|=|\+|-|\*|\/|\%|AND|OR'
-    return t
 def t_INITIAL_CHAR(t):
-    r'CHAR'
+    r'\bCHAR\b'
     t.lexer.begin('getchar')
     return t
 
 def t_INITIAL_VARIABLE(t):
-    r'VARIABLE'
+    r'\bVARIABLE\b'
     return t
 
 def t_INITIAL_EMIT(t):
-    r'EMIT'
+    r'\bEMIT\b'
     return t
 def t_INITIAL_DROP(t):
-    r'DROP'
+    r'\bDROP\b'
     return t
 
+
 def t_INITIAL_SWAP(t):
-    r'SWAP'
+    r'\bSWAP\b'
     return t
 
 def t_INITIAL_DUP(t):
-    r'[\d+]?DUP'
+    r'\b[\d+]?DUP\b'
     if t.value != "DUP":
         t.value = int(t.value[:-3])
     else :t.value = 1
     return t
 
 def t_INITIAL_CR(t):
-    r'CR|cr'
+    r'\bCR\b'
     return t
 
 def t_INITIAL_KEY(t):
-    r'KEY'
+    r'\bKEY\b'
     return t
 
 def t_INITIAL_SPACES(t):
-    r'SPACES'
+    r'\bSPACES\b'
     return t
 
 def t_INITIAL_SPACE(t):
-    r'SPACE'
+    r'\bSPACE\b'
     return t
 
 def t_INITIAL_IF(t):
-    r'IF|if'
+    r'\bIF\b'
     return t
 
 def t_INITIAL_THEN(t):
-    r'THEN|then'
+    r'\bTHEN\b'
     return t
 
 def t_INITIAL_ELSE(t):
-    r'ELSE|else'
+    r'\bELSE\b'
     return t
 
 def t_INITIAL_ATOI(t):
-    r'ATOI'
+    r'\bATOI\b'
     return t
 
 def t_INITIAL_BEGIN(t):
-    r'BEGIN'
+    r'\bBEGIN\b'
     return t
 
 def t_INITIAL_REPEAT(t):
-    r'REPEAT'
+    r'\bREPEAT\b'
     return t
 
 def t_INITIAL_UNTIL(t):
-    r'UNTIL'
+    r'\bUNTIL\b'
     return t
 
 def t_INITIAL_DO(t):
-    r'DO'
+    r'\bDO\b'
     return t
 
 def t_INITIAL_LOOP(t):
-    r'LOOP'
+    r'\bLOOP\b'
     return t
 
 def t_INITIAL_WHILE(t):
-    r'WHILE'
+    r'\bWHILE\b'
     return t
 
 def t_getchar_CHR(t):
@@ -143,7 +184,7 @@ def t_INITIAL_ID(t):
     return t
 
 def t_INITIAL_PALAVRA(t):
-    r'[a-z]+'
+    r'\(.+\)'
     return t
 
 def t_INITIAL_TEXTO(t):

@@ -2,7 +2,7 @@ import ply.yacc as yacc
 from AnaliLex import tokens
 
 """
-    Frase : Frase Exp
+    Frase : Frase Comp
           | Frase Func
           | 
     Exp : Comp
@@ -20,12 +20,17 @@ from AnaliLex import tokens
          | SPACES
          | ATOI
          | SWAP
-         | If Exp StartOfELse EnfOfIf
+         | DROP
+         | If Exp EnfOfIf
+         | If Exp StartOfELse Exp EnfOfIf
          | Loop
          | VARIABLE ID
-         | ID WordExec
+         | ID '!'
+         | ID '@'
+         | ID 
+         | COMMENT
 
-    Sinal: '+' ----------------------
+    Sinal: '+'
          | '-'
          | '*'
          | '/'
@@ -34,17 +39,13 @@ from AnaliLex import tokens
          | 'AND'
          | '='
 
-   WordExec: !     ---------------------
-           | @    ------------
-           |         --------------
-
    If : IF
-   StartOfELse : ELSE Exp -----------------------------
-               |           ----------------------------
+   StartOfELse : ELSE    
    EnfOfIf : THEN
 
     Loop : Begin Exp EndOfLoopBegin
          | Do Exp EndOfLoopDo
+         
     Begin : BEGIN
     EndOfLoopBegin : While Exp Repeat
                    | UNTIL
@@ -54,11 +55,8 @@ from AnaliLex import tokens
     Do : DO
     EndOfLoopDo : LOOP
     
-    Func : FuncStart '(' Args MINUSMINUS PALAVRA ')' Definition
-         | FuncStart Definition
+    Func : FuncStart Definition
     FuncStart : ':' ID
-    Args : 
-         | Args PALAVRA
     Definition : Exp ';'
 """
 
@@ -105,55 +103,78 @@ def p_Comp1(p):
 
 # sinal
 def p_Comp2(p):
-    """Comp : SINAL"""
+    """Comp : Sinal"""
 
     if parser.funtionActive == False and parser.stackSize < 2:
-        print(parser.funtionActive)
         print(f"Erro(Signal {p[1]}) - numero de argumentos na stack insuficiente!")
         parser.success = False
     else:
         parser.stackSize-=1
+def p_Sinal1(p):
+    """Sinal : PLUS"""    
+    appendToArray("add")
+    p[0] = p[1]
+def p_Sinal2(p):
+    """Sinal : MINUS"""
+    appendToArray("sub")
+    p[0] = p[1]
 
-        if(p[1] == '+'):
-            appendToArray("add")
 
-        elif(p[1] == '-'):
-            appendToArray("sub")
+def p_Sinal3(p):
+    """Sinal : TIMES"""
+    appendToArray("mul")
+    p[0] = p[1]
 
-        elif(p[1] == '*'):
-            appendToArray("mul")
+def p_Sinal4(p):
+    """Sinal : DIVIDE"""
+    appendToArray("div")
+    appendToArray("ftoi")
+    p[0] = p[1]
 
-        elif(p[1] == '/'):
-            appendToArray("div")
-            appendToArray("ftoi")
+def p_Sinal5(p):
+    """Sinal : MOD"""
+    appendToArray("mod")
+    p[0] = p[1]
 
-        elif(p[1] == '%'):
-            appendToArray("mod")
+def p_Sinal6(p):
+    """Sinal : BIGGEREQUAL"""
+    appendToArray("infeq")
+    p[0] = p[1]
 
-        elif(p[1] == '<='):
-            appendToArray("infeq")
+def p_Sinal7(p):
+    """Sinal : SMALLEREQUAL"""
+    appendToArray("supeq")
+    p[0] = p[1]
 
-        elif(p[1] == '>='):
-            appendToArray("supeq")
+def p_Sinal8(p):
+    """Sinal : SMALLER"""
+    appendToArray("INF")
+    p[0] = p[1]
 
-        elif(p[1] == '<'):
-            appendToArray("INF")
+def p_Sinal9(p):
+    """Sinal : BIGGER"""  
+    appendToArray("sup")
+    p[0] = p[1]
 
-        elif(p[1] == '>'):  
-            appendToArray("sup")
+def p_Sinal10(p):
+    """Sinal : EQUAL"""  
+    appendToArray("equal")
+    p[0] = p[1]
 
-        elif(p[1] == '='):  
-            appendToArray("equal")
-        
-        elif(p[1] == 'AND'):  
-            appendToArray("and")
+def p_Sinal11(p):
+    """Sinal : AND"""  
+    appendToArray("and")
+    p[0] = p[1]
 
-        elif(p[1] == 'OR'):  
-            appendToArray("or")
+def p_Sinal12(p):
+    """Sinal : OR"""  
+    appendToArray("or")
+    p[0] = p[1]
 
-# '(' exp ')'
+
+# Comentario
 def p_Comp3(p):
-    """Comp : '(' Exp ')'"""
+    """Comp : PALAVRA """
 
 # '.'
 def p_Comp4(p):
@@ -318,7 +339,6 @@ def p_Comp22(p):
             
             appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(p[1])}")
 
-
 def p_Loop1(p):
     """Loop : Begin Exp EndOfLoopBegin"""  
 def p_Loop2(p):
@@ -328,16 +348,13 @@ def p_Loop2(p):
     if parser.funtionActive == False and parser.stackSize < 2:
             print(f"Erro(loop) - numero de argumentos na stack insuficiente!")
             parser.success = False
-    
-
-    
+     
 def p_Begin(p):
     """Begin : BEGIN"""
 
     parser.numberOfLoops+=1
     parser.activeLoops.append([parser.numberOfLoops])
     appendToArray(f"\nloop{parser.numberOfLoops}:")
-
 
 def p_EndOfLoopBegin1(p):
     """EndOfLoopBegin : While Exp Repeat"""
@@ -353,9 +370,11 @@ def p_EndOfLoopBegin2(p):
     else:
         appendToArray(f"jz loop{parser.activeLoops[-1][0]}")
         parser.activeLoops.pop()
+        parser.stackSize-=1
 
 def p_While(p):
     """While : WHILE"""
+    print(parser.stackSize,"while")
 
     if parser.funtionActive == False and parser.stackSize < 1:
         print(f"Erro(while) - sem condição para validar!")
@@ -364,11 +383,11 @@ def p_While(p):
         appendToArray(f"pushi 0")
         appendToArray(f"equal")
         appendToArray(f"jz endloop{parser.activeLoops[-1][0]}")
+        parser.stackSize-=1
 def p_Repeat(p):
     """Repeat : REPEAT"""
-
+    print(parser.stackSize)
     appendToArray(f"jump loop{parser.activeLoops[-1][0]}\nendLoop{parser.activeLoops[-1][0]}:")
-
 
 def p_Do(p):
     """Do : DO"""
@@ -380,6 +399,7 @@ def p_Do(p):
         parser.numberOfLoops+=1
         parser.activeLoops.append([parser.numberOfLoops])
         appendToArray(f"\nloop{parser.numberOfLoops}:")
+
 def p_EndOfLoopDo(p):
     """EndOfLoopDo : LOOP"""
 
@@ -392,7 +412,6 @@ def p_EndOfLoopDo(p):
         appendToArray("load -2")
         appendToArray("equal")
         appendToArray(f"jz loop{parser.activeLoops[-1][0]}")
-
 
 def p_If(p):
     """If : IF"""
@@ -433,11 +452,8 @@ def p_EnfOfIf(p):
             parser.stackSize = min(parser.savedValue, parser.stackSize)
         parser.savedValue = 0
 
-def p_Func1(p):
-    """Func : FuncStart '(' Args MINUSMINUS PALAVRA ')' Definition"""
-    parser.funtionANDVarNames[p[1]] = p[7]
 
-def p_Func2(p):
+def p_Func(p):
     """Func : FuncStart Definition"""
     parser.funtionANDVarNames[p[1]] = p[2]
 
@@ -450,11 +466,6 @@ def p_FuncStart(p):
     parser.funtionNames.append(p[2])
     p[0] = p[2]
 
-def p_Args1(p):
-    """Args : """
-   
-def p_Args2(p):
-    """Args : Args PALAVRA"""
 def p_Definition(p):
     """Definition : Exp ';'"""
     p[0] = -parser.stackSize
@@ -463,7 +474,7 @@ def p_Definition(p):
 
 
 def p_error(p):
-    print("Erro sintático no input!")
+    print("Erro sintático no input!",p)
     parser.success = False
 
 # Instância do parser
