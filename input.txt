@@ -1,12 +1,12 @@
-( 6 13 * ) ( 4 2 * 7 *) - .
-( 6 2 + )  2 * 7 * 1- .
+6 13 *  4 2 * 7 * - .
+ 6 2 +   2 * 7 * 1- .
 : AVERAGE ( a a -- avg) + 2/ ;
 : POTATO ( a -- pau ) 1 + 2/ ;
 2 4 AVERAGE .
 
 VARIABLE OLA
 VARIABLE SIM
-: AVERAGESIM ( a -- avg) SIM @ + 2/ ;
+: AVERAGESIM ( a -- avg) SIM @ + 2 / ;
 
 1 OLA !
 3 SIM !
@@ -23,26 +23,25 @@ CHAR W .
 CHAR W EMIT
 
 2 .
-. " ola!"
+." ola!"
 
 1 1 = 1 2 = AND 1 1 = 1 2 = AND OR .
 
 1 1 = IF ." Sao iguais!" THEN
 1 1 = IF ." Sao iguais!" ELSE ." Sao diferentes" THEN
 
-: EQUALS (a b -- c) = IF ." Sao iguais!" ELSE ." Sao diferentes" THEN 0 ;
+: EQUALS ( a b -- c) = IF ." Sao iguais!" ELSE ." Sao diferentes" THEN 0 ;
 1 2 EQUALS
 
-1 BEGIN DUP . 1 + DUP 10 = WHILE 1 . REPEAT
-1 BEGIN DUP . 1 + DUP 10 = UNTIL
 
-: COUNTTOTEN (a -- b) BEGIN DUP . 1 + DUP 10 = WHILE 1 . REPEAT 0;
-1 COUNTTOTEN
+: COUNTTOTEN ( a -- b) BEGIN DUP . 1 + DUP 10 = WHILE 1 . REPEAT ;
+1 COUNTTOTEN 
 CR
-: COUNTTOTENA (a -- b) BEGIN DUP . 1 + DUP 10 = UNTIL 0;
-1 COUNTTOTENA
+: COUNTTOTENA ( a -- b) BEGIN DUP . 1 + DUP 10 = UNTIL ;
+1 COUNTTOTENA .
 
-
+i
+addww
 10 0 DO
-    ." Loop iteration: " DUP .
+    ." Loop iteration: " i . 
 LOOP

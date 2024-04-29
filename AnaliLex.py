@@ -2,6 +2,7 @@ import ply.lex as lex
 
 states = (
     ('getchar','exclusive'),
+    ('startofloop','inclusive'),
 )
 
 tokens = (
@@ -41,7 +42,8 @@ tokens = (
     'SMALLER',
     'EQUAL',
     'BIGGEREQUAL',
-    'SMALLEREQUAL'
+    'SMALLEREQUAL',
+    'INDICE'
 )
 
 literals= ['(',')','.',';',':','"','!','@']
@@ -81,6 +83,10 @@ def t_INITIAL_AND(t):
     return t
 def t_INITIAL_OR(t):
     r'OR'
+    return t
+
+def t_startofloop_INDICE(t):
+    r'i'
     return t
 
 def t_INITIAL_CHAR(t):
@@ -157,10 +163,12 @@ def t_INITIAL_UNTIL(t):
 
 def t_INITIAL_DO(t):
     r'\bDO\b'
+    t.lexer.begin('startofloop')
     return t
 
 def t_INITIAL_LOOP(t):
     r'\bLOOP\b'
+    t.lexer.begin('INITIAL')
     return t
 
 def t_INITIAL_WHILE(t):

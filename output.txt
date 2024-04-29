@@ -7,6 +7,7 @@ pushi 0
 pushi 0
 pushi 0
 pushi 0
+pushi 0
 start
 	pushi 6
 	pushi 13
@@ -104,34 +105,6 @@ endif2:
 	pop 2
 	pushg 6
 	pushi 1
-	
-loop1:
-	dup 1
-	writei
-	pushi 1
-	add
-	dup 1
-	pushi 10
-	equal
-	pushi 0
-	equal
-	jz endloop1
-	pushi 1
-	writei
-	jump loop1
-endLoop1:
-	pushi 1
-	
-loop2:
-	dup 1
-	writei
-	pushi 1
-	add
-	dup 1
-	pushi 10
-	equal
-	jz loop2
-	pushi 1
 	pusha COUNTTOTEN
 	call
 	pop 1
@@ -142,14 +115,21 @@ loop2:
 	call
 	pop 1
 	pushg 8
+	writei
 	pushi 10
 	pushi 0
+	dup 1
+	storeg 9
 	
-loop5:
+loop3:
 	pushs " Loop iteration: "
 	writes
-	dup 1
+	pushg 9
 	writei
+	pushg 9
+	pushi 1
+	add
+	storeg 9
 	pushi 1
 	add
 	pushsp
@@ -157,7 +137,7 @@ loop5:
 	pushsp
 	load -2
 	equal
-	jz loop5
+	jz loop3
 	pop 2
 stop
 AVERAGE:
@@ -218,7 +198,7 @@ COUNTTOTEN:
 	pushfp
 	load -1
 	
-loop3:
+loop1:
 	dup 1
 	writei
 	pushi 1
@@ -228,19 +208,18 @@ loop3:
 	equal
 	pushi 0
 	equal
-	jz endloop3
+	jz endloop1
 	pushi 1
 	writei
-	jump loop3
-endLoop3:
-	pushi 0
+	jump loop1
+endLoop1:
 	storeg7
 	return
 COUNTTOTENA:
 	pushfp
 	load -1
 	
-loop4:
+loop2:
 	dup 1
 	writei
 	pushi 1
@@ -248,7 +227,6 @@ loop4:
 	dup 1
 	pushi 10
 	equal
-	jz loop4
-	pushi 0
+	jz loop2
 	storeg8
 	return

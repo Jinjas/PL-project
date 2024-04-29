@@ -339,6 +339,14 @@ def p_Comp22(p):
             
             appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(p[1])}")
 
+def p_comp23(p):
+    """Comp : INDICE"""
+    name = "indice" + str(parser.activeLoops[-1][0])
+    appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(name)}")
+    parser.stackSize += 1
+
+
+
 def p_Loop1(p):
     """Loop : Begin Exp EndOfLoopBegin"""  
 def p_Loop2(p):
@@ -349,6 +357,7 @@ def p_Loop2(p):
             print(f"Erro(loop) - numero de argumentos na stack insuficiente!")
             parser.success = False
      
+
 def p_Begin(p):
     """Begin : BEGIN"""
 
@@ -370,11 +379,10 @@ def p_EndOfLoopBegin2(p):
     else:
         appendToArray(f"jz loop{parser.activeLoops[-1][0]}")
         parser.activeLoops.pop()
-        parser.stackSize-=1
+    parser.stackSize-=1
 
 def p_While(p):
     """While : WHILE"""
-    print(parser.stackSize,"while")
 
     if parser.funtionActive == False and parser.stackSize < 1:
         print(f"Erro(while) - sem condição para validar!")
@@ -384,26 +392,40 @@ def p_While(p):
         appendToArray(f"equal")
         appendToArray(f"jz endloop{parser.activeLoops[-1][0]}")
         parser.stackSize-=1
+
 def p_Repeat(p):
     """Repeat : REPEAT"""
-    print(parser.stackSize)
     appendToArray(f"jump loop{parser.activeLoops[-1][0]}\nendLoop{parser.activeLoops[-1][0]}:")
 
 def p_Do(p):
-    """Do : DO"""
-
+    """Do : NUM DO"""
+    appendToArray(f"pushi {p[1]}")
+    parser.stackSize += 1
     if parser.funtionActive == False and parser.stackSize < 2:
         print(f"Erro(do) - numero de argumentos na stack insuficiente!")
         parser.success = False
     else:
         parser.numberOfLoops+=1
         parser.activeLoops.append([parser.numberOfLoops])
+        name = "indice" + str(parser.activeLoops[-1][0])
+        appendToArray("dup 1")
+        parser.funtionANDVarNames[name] = 0  
+        appendToArray(f"storeg {list(parser.funtionANDVarNames.keys()).index(name)}")
         appendToArray(f"\nloop{parser.numberOfLoops}:")
+        
+        
 
 def p_EndOfLoopDo(p):
     """EndOfLoopDo : LOOP"""
 
     if parser.success:
+        name = "indice" + str(parser.activeLoops[-1][0])
+    
+        appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(name)}")
+        appendToArray("pushi 1")
+        appendToArray("add")
+        appendToArray(f"storeg {list(parser.funtionANDVarNames.keys()).index(name)}")
+
         appendToArray("pushi 1")
         appendToArray("add")
         appendToArray("pushsp")
