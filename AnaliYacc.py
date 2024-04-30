@@ -111,7 +111,7 @@ def p_Comp2(p):
     else:
         parser.stackSize-=1
 def p_Sinal1(p):
-    """Sinal : PLUS"""    
+    """Sinal : PLUS""" 
     appendToArray("add")
     p[0] = p[1]
 def p_Sinal2(p):
@@ -388,8 +388,6 @@ def p_While(p):
         print(f"Erro(while) - sem condição para validar!")
         parser.success = False
     else:
-        appendToArray(f"pushi 0")
-        appendToArray(f"equal")
         appendToArray(f"jz endloop{parser.activeLoops[-1][0]}")
         parser.stackSize-=1
 
@@ -496,7 +494,7 @@ def p_Definition(p):
 
 
 def p_error(p):
-    print("Erro sintático no input!",p)
+    print(f"Erro:ln({p.lineno}) - erro sintatico no input")
     parser.success = False
 
 # Instância do parser

@@ -79,14 +79,14 @@ def t_INITIAL_MOD(t):
     r'\%'
     return t
 def t_INITIAL_AND(t):
-    r'AND'
+    r'\bAND\b'
     return t
 def t_INITIAL_OR(t):
-    r'OR'
+    r'\bOR\b'
     return t
 
 def t_startofloop_INDICE(t):
-    r'i'
+    r'\bi\b'
     return t
 
 def t_INITIAL_CHAR(t):
@@ -199,11 +199,15 @@ def t_INITIAL_TEXTO(t):
     r'\"[^"]*\"'
     return t
 
-t_ANY_ignore = ' \t\n' #ignora espaços, tabs e paragrafos
+def t_newline(t):
+    r'\n+'
+    t.lexer.lineno += len(t.value)
+
+
+t_ANY_ignore = ' \t' #ignora espaços, tabs e paragrafos
 
 def t_ANY_error(t):
-    print(f"Carácter ilegal {t.value[0]}")
     t.lexer.skip(1)
+    return t
 
 lexer = lex.lex()
-
