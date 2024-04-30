@@ -12,20 +12,19 @@ João Paulo
 
 ---
 
-### In Progress
+### FINISHED AND READY TO AVALUATION
 
 #### Implemented
 
 - Suporte a todas as expressões aritméticas: soma, adição, subtração, divisão, resto da divisão inteira;
 - Suporte à criação de funções;
+- Suporte à adição de comentários de linha
 - Suporte ao printde carateres e strings (., ." string", emit, char);
-- Suporte a condicionais;
-- Suporte a ciclos;
-
-#### Future work
-
-- Suporte a ciclos;
+- Suporte a condicionais(=, <,>,AND,OR, <=, >=);
+- Suporte a condicionais(IF ELSE THEN, IF THEN);
+- Suporte a ciclos(DO i LOOP, DO LOOP, BEGIN UNTIL, BEGIN WHILE REPEAT);
 - Suporte a variáveis;
+- Mensagens de erro(Lexico, sintaxe, semântico, função indefinida, argumentos insuficientes...)
 
 ---
 
@@ -103,8 +102,8 @@ python3 .\AnaliYacc.py input.txt output.txt
 Available inputs:
 
 ```
-( 6 13 * ) ( 4 2 * 7 *) - .
-( 6 2 + )  2 * 7 * 1- .
+6 13 * 4 2 * 7 * - .
+6 2  + 2 * 7 * 1- .
 : AVERAGE ( a a -- avg) + 2/ ;
 : POTATO ( a -- pau ) 1 + 2/ ;
 2 4 AVERAGE .
@@ -151,4 +150,18 @@ CR
 10 0 DO
     ." Loop iteration: " DUP .
 LOOP
+CR
+10 0 DO
+    ." Loop iteration: " i .
+LOOP
+CR
+10 3 DO
+    ." Loop iteration: " i .
+    CR
+    1 BEGIN
+        1+ DUP i + . SPACE DUP 10 =
+    UNTIL
+    .
+LOOP
+
 ```

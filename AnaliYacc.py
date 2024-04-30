@@ -341,7 +341,7 @@ def p_Comp22(p):
 
 def p_comp23(p):
     """Comp : INDICE"""
-    name = "indice" + str(parser.activeLoops[-1][0])
+    name = "indice" + str(parser.numberOfIndices)
     appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(name)}")
     parser.stackSize += 1
 
@@ -404,8 +404,9 @@ def p_Do(p):
         parser.success = False
     else:
         parser.numberOfLoops+=1
+        parser.numberOfIndices+=1
         parser.activeLoops.append([parser.numberOfLoops])
-        name = "indice" + str(parser.activeLoops[-1][0])
+        name = "indice" + str(parser.numberOfIndices)
         appendToArray("dup 1")
         parser.funtionANDVarNames[name] = 0  
         appendToArray(f"storeg {list(parser.funtionANDVarNames.keys()).index(name)}")
@@ -417,7 +418,7 @@ def p_EndOfLoopDo(p):
     """EndOfLoopDo : LOOP"""
 
     if parser.success:
-        name = "indice" + str(parser.activeLoops[-1][0])
+        name = "indice" + str(parser.numberOfIndices)
     
         appendToArray(f"pushg {list(parser.funtionANDVarNames.keys()).index(name)}")
         appendToArray("pushi 1")
@@ -508,6 +509,7 @@ parser.funtionNames = [] #nomes das funções por ordem
 parser.activeIfs = [] # exec para o normal, exec para o else
 parser.numberOfIfs = 0 
 parser.numberOfLoops = 0
+parser.numberOfIndices = 0
 parser.activeLoops = []
 parser.storeValue = 0
 parser.savedValue = 0

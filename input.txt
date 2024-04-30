@@ -1,6 +1,4 @@
-CR
-: COUNTTOTEN ( a -- b) BEGIN DUP . 1 + DUP 10 = WHILE 1 . REPEAT ;
-1 COUNTTOTEN  .                      
-CR
-: COUNTTOTENA ( a -- b) BEGIN DUP . 1 + DUP 10 = UNTIL ;
-1 COUNTTOTENA .
+10 3 DO
+    ." Loop iteration: " i . CR 1 BEGIN 1+ DUP i + . SPACE DUP 10 = UNTIL .
+LOOP
+
