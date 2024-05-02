@@ -63,6 +63,7 @@ João Paulo
 ### Funtions
 
 - : FUNTION_NAME (arg1 arg2 ...argn -- ret) Definition ;
+- : FUNTION_NAME Definition ;
 
 ### INPUT/OUTPUTS
 
@@ -81,7 +82,7 @@ João Paulo
 
 - BEGIN Exp Condition UNTIL
 - BEGIN Exp Condition WHILE Exp REPEAT
-- Final_value Initial_value DO Exp LOOP
+- Final_value Initial_value DO Exp LOOP(includes the usage of i as index)
 
 ### Extra funtions
 
@@ -90,7 +91,8 @@ João Paulo
 - CR (\n)
 - ATOI (string to integer)
 - DUP (duplecate something 1 time)
-
+- '(' comment ')'
+  
 ## USAGE:
 
 to execute:
