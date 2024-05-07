@@ -247,10 +247,20 @@ def p_Comp12(p):
         print(f"Erro(spaces) - numero de argumentos na stack insuficiente!")
         parser.success = False
     else:
+        parser.totalSpaces+=1
         parser.stackSize-=1
-        times=int(popFromArray()[6:])
-        appendToArray(f"pushs \"{' ' * times}\"")
+        appendToArray(f"pushi 0\nspaces{parser.totalSpaces}:")
+        appendToArray("pushs \" \"")
         appendToArray("writes")
+        appendToArray("pushi 1")
+        appendToArray("add")
+        appendToArray("pushsp")
+        appendToArray("load 0")
+        appendToArray("pushsp")
+        appendToArray("load -2")
+        appendToArray("equal")
+        appendToArray(f"jz spaces{parser.totalSpaces}")
+        appendToArray("pop 2")
 
 # ATOI
 def p_Comp13(p):
@@ -509,8 +519,9 @@ parser.funtionNames = [] #nomes das funções por ordem
 parser.activeIfs = [] # exec para o normal, exec para o else
 parser.numberOfIfs = 0 
 parser.numberOfLoops = 0
-parser.numberOfIndices = 0
-parser.activeLoops = []
-parser.storeValue = 0
-parser.savedValue = 0
+parser.numberOfIndices = 0 
+parser.activeLoops = [] 
+parser.storeValue = 0 #valor auxiliar
+parser.savedValue = 0 #valor auxiliar
 parser.funtionActive = False
+parser.totalSpaces = 0

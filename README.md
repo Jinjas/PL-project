@@ -24,11 +24,72 @@ João Paulo
 - Suporte a condicionais(IF ELSE THEN, IF THEN);
 - Suporte a ciclos(DO i LOOP, DO LOOP, BEGIN UNTIL, BEGIN WHILE REPEAT);
 - Suporte a variáveis;
+- Suporte a funções préDefinidas;
 - Mensagens de erro(Lexico, sintaxe, semântico, função indefinida, argumentos insuficientes...)
 
 ---
 
 ## IMPLEMENTED
+
+### Grammar
+
+    Frase : Frase Comp
+          | Frase Func
+          |
+
+    Exp : Comp
+        | Exp Comp
+
+    Comp : NUM
+         | Sinal
+         | PALAVRA
+         | '.'
+         | '.' TEXTO
+         | CHAR CHR
+         | EMIT
+         | DUP
+         | CR
+         | KEY
+         | SPACE
+         | SPACES
+         | ATOI
+         | SWAP
+         | DROP
+         | If Exp EnfOfIf
+         | If Exp StartOfELse Exp EnfOfIf
+         | Loop
+         | VARIABLE ID
+         | ID '!'
+         | ID '@'
+         | ID
+         | INDICE
+    Sinal : PLUS
+          | MINUS
+          | TIMES
+          | DIVIDE
+          | MOD
+          | BIGGEREQUAL
+          | SMALLEREQUAL
+          | SMALLER
+          | BIGGER
+          | EQUAL
+          | AND
+          | OR
+    Loop : Begin Exp EndOfLoopBegin
+         | Do Exp EndOfLoopDo
+    Begin : BEGIN
+    EndOfLoopBegin : While Exp Repeat
+                   | UNTIL
+    While : WHILE
+    Repeat : REPEAT
+    Do : NUM DO
+    EndOfLoopDo : LOOP
+    If : IF
+    StartOfELse : ELSE
+    EnfOfIf : THEN
+    Func : FuncStart Definition
+    FuncStart : ':' ID
+    Definition : Exp ';'
 
 ### Inputs
 
@@ -92,7 +153,7 @@ João Paulo
 - ATOI (string to integer)
 - DUP (duplecate something 1 time)
 - '(' comment ')'
-  
+
 ## USAGE:
 
 to execute:
@@ -167,3 +228,11 @@ CR
 LOOP
 
 ```
+
+O relatório a elaborar, deve ser claro e, além:
+
+    do respectivo enunciado,check
+    da descrição do problema,check
+    das decisões que lideraram o desenho da solução e sua implementação,
+    deverá conter exemplos de utilização (textos fontesdiversos e respectivo resultado produzido).
+    Como é de tradição, o relatório será escrito em LaTeX.

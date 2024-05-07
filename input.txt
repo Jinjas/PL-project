@@ -1,4 +1,1 @@
-10 3 DO
-    ." Loop iteration: " i . CR 1 BEGIN 1+ DUP i + . SPACE DUP 10 = UNTIL .
-LOOP
-
+1 . 10 SPACES 1 . 1 SPACES 2 .

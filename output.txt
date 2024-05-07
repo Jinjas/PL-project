@@ -1,36 +1,11 @@
-pushi 0
 start
+	pushi 1
+	writei
 	pushi 10
-	pushi 6
-	dup 1
-	storeg 0
-	
-loop1:
-	pushs " Loop iteration: "
-	writes
-	pushg 0
-	writei
-	WRITELN
-	pushi 1
-	
-loop2:
-	pushi 1
-	add
-	dup 1
-	pushg 0
-	add
-	writei
+	pushi 0
+spaces1:
 	pushs " "
 	writes
-	dup 1
-	pushi 10
-	equal
-	jz loop2
-	writei
-	pushg 0
-	pushi 1
-	add
-	storeg 0
 	pushi 1
 	add
 	pushsp
@@ -38,6 +13,24 @@ loop2:
 	pushsp
 	load -2
 	equal
-	jz loop1
+	jz spaces1
 	pop 2
+	pushi 1
+	writei
+	pushi 1
+	pushi 0
+spaces2:
+	pushs " "
+	writes
+	pushi 1
+	add
+	pushsp
+	load 0
+	pushsp
+	load -2
+	equal
+	jz spaces2
+	pop 2
+	pushi 2
+	writei
 stop
