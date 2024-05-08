@@ -228,11 +228,3 @@ CR
 LOOP
 
 ```
-
-O relatório a elaborar, deve ser claro e, além:
-
-    do respectivo enunciado,check
-    da descrição do problema,check
-    das decisões que lideraram o desenho da solução e sua implementação,
-    deverá conter exemplos de utilização (textos fontesdiversos e respectivo resultado produzido).
-    Como é de tradição, o relatório será escrito em LaTeX.
