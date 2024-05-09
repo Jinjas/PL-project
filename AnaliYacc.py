@@ -363,10 +363,10 @@ def p_Loop2(p):
     """Loop : Do Exp EndOfLoopDo"""
     
     appendToArray("pop 2")
-    parser.stackSize -=2
     if parser.funtionActive == False and parser.stackSize < 2:
             print(f"Erro(loop) - numero de argumentos na stack insuficiente!")
             parser.success = False
+    parser.stackSize -=2
      
 
 def p_Begin(p):
@@ -407,9 +407,7 @@ def p_Repeat(p):
     appendToArray(f"jump loop{parser.activeLoops[-1][0]}\nendLoop{parser.activeLoops[-1][0]}:")
 
 def p_Do(p):
-    """Do : NUM DO"""
-    appendToArray(f"pushi {p[1]}")
-    parser.stackSize += 1
+    """Do : DO"""
     if parser.funtionActive == False and parser.stackSize < 2:
         print(f"Erro(do) - numero de argumentos na stack insuficiente!")
         parser.success = False
@@ -418,6 +416,7 @@ def p_Do(p):
         parser.numberOfIndices+=1
         parser.activeLoops.append([parser.numberOfLoops])
         name = "indice" + str(parser.numberOfIndices)
+        print(name)
         appendToArray("dup 1")
         parser.funtionANDVarNames[name] = 0  
         appendToArray(f"storeg {list(parser.funtionANDVarNames.keys()).index(name)}")
@@ -506,7 +505,10 @@ def p_Definition(p):
 
 
 def p_error(p):
-    print(f"Erro:ln({p.lineno}) - erro sintatico no input")
+    if p is not None:
+        print(f"Erro:ln({p.lineno}) - erro sintatico no input")
+    else: 
+        print ("p is none")
     parser.success = False
 
 # Instância do parser
