@@ -138,12 +138,12 @@ def p_Sinal5(p):
 
 def p_Sinal6(p):
     """Sinal : BIGGEREQUAL"""
-    appendToArray("infeq")
+    appendToArray("supeq")
     p[0] = p[1]
 
 def p_Sinal7(p):
     """Sinal : SMALLEREQUAL"""
-    appendToArray("supeq")
+    appendToArray("infeq")
     p[0] = p[1]
 
 def p_Sinal8(p):
@@ -363,6 +363,7 @@ def p_Loop2(p):
     """Loop : Do Exp EndOfLoopDo"""
     
     appendToArray("pop 2")
+    parser.stackSize -=2
     if parser.funtionActive == False and parser.stackSize < 2:
             print(f"Erro(loop) - numero de argumentos na stack insuficiente!")
             parser.success = False
@@ -453,7 +454,7 @@ def p_If(p):
         parser.stackSize-=1
         parser.numberOfIfs +=1
         parser.activeIfs.append([1,parser.numberOfIfs])
-        parser.savedValue = parser.stackSize
+        parser.listofValues.append(parser.stackSize)
         id = parser.activeIfs[len(parser.activeIfs)-1][1]
         parser.activeIfs[len(parser.activeIfs)-1][0] = appendToArray(f"jz endif{id}")
 
@@ -466,8 +467,8 @@ def p_StartOfELse(p):
     
         changeFromArray(parser.activeIfs[len(parser.activeIfs)-1][0], f"jz else{id}")
         aux = parser.stackSize 
-        parser.stackSize = parser.savedValue
-        parser.savedValue = aux
+        parser.stackSize = parser.listofValues[-1] 
+        parser.listofValues[-1] = aux
         appendToArray(f"jump endif{id}\nelse{id}:")
 def p_EnfOfIf(p):
     """EnfOfIf : THEN"""
@@ -478,10 +479,10 @@ def p_EnfOfIf(p):
         appendToArray(f"{poped}\nendif{id}:")
         parser.activeIfs.pop()
         if parser.funtionActive == False:
-            parser.stackSize = max(parser.savedValue, parser.stackSize)
+            parser.stackSize = max(parser.listofValues[-1], parser.stackSize)
         else:
-            parser.stackSize = min(parser.savedValue, parser.stackSize)
-        parser.savedValue = 0
+            parser.stackSize = min(parser.listofValues[-1], parser.stackSize)
+        parser.listofValues.pop()
 
 
 def p_Func(p):
@@ -522,6 +523,6 @@ parser.numberOfLoops = 0
 parser.numberOfIndices = 0 
 parser.activeLoops = [] 
 parser.storeValue = 0 #valor auxiliar
-parser.savedValue = 0 #valor auxiliar
+parser.listofValues = [] # lista de valores guardados no ifs
 parser.funtionActive = False
 parser.totalSpaces = 0
