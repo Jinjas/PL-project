@@ -219,9 +219,15 @@ def p_Comp8(p):
         print(f"Erro(dup) - numero de argumentos na stack insuficiente!")
         parser.success = False
     else:
-        appendToArray(f"dup {p[1]}")
+        if p[1] == 1:
+            appendToArray(f"dup {p[1]}")
+        else:
+            i = 0
+            while i < p[1]: # p[1] = 2 -> i = 0 -> load -1 -> i = 1 -> load -3
+                appendToArray(f"pushsp")
+                appendToArray(f"load -{i*2 + 1}")
+                i+=1
         parser.stackSize+=p[1]
-        
 
 # CR
 def p_Comp9(p):
