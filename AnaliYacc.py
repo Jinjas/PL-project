@@ -416,7 +416,6 @@ def p_Do(p):
         parser.numberOfIndices+=1
         parser.activeLoops.append([parser.numberOfLoops])
         name = "indice" + str(parser.numberOfIndices)
-        print(name)
         appendToArray("dup 1")
         parser.funtionANDVarNames[name] = 0  
         appendToArray(f"storeg {list(parser.funtionANDVarNames.keys()).index(name)}")
